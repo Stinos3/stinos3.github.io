@@ -78,6 +78,246 @@
 
   .owned-badge { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 4px; color: var(--green); border: 1px solid #238636; background: rgba(63,185,80,0.1); }
 
+  /* LEARN TAB */
+  .learn-grid { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 0 0 3rem; }
+  .learn-sidebar { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 80px; align-self: start; }
+  .learn-cat-btn { font-family: var(--mono); font-size: 11px; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg2); color: var(--text2); cursor: pointer; text-align: left; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
+  .learn-cat-btn:hover { border-color: var(--border2); color: var(--text); }
+  .learn-cat-btn.active { background: var(--bg3); border-color: var(--accent); color: var(--text); }
+  .learn-main { display: flex; flex-direction: column; gap: 16px; }
+  .learn-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; }
+  .learn-card:hover { border-color: var(--border2); }
+  .learn-card-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .learn-card-header:hover .learn-card-title { color: var(--accent); }
+  .learn-card-meta { display: flex; align-items: center; gap: 10px; }
+  .learn-card-num { font-family: var(--mono); font-size: 10px; color: var(--text3); background: var(--bg3); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; }
+  .learn-card-tag { font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 4px; border: 1px solid; }
+  .learn-card-title { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); flex: 1; }
+  .learn-expand-arrow { font-size: 10px; color: var(--text3); transition: transform 0.2s; }
+  .learn-card.open .learn-expand-arrow { transform: rotate(90deg); color: var(--accent); }
+  .learn-card-body { display: none; border-top: 1px solid var(--border); padding: 20px; }
+  .learn-card.open .learn-card-body { display: block; }
+  .learn-section { margin-bottom: 18px; }
+  .learn-section:last-child { margin-bottom: 0; }
+  .learn-section-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-bottom: 10px; }
+  .learn-desc { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 12px; }
+  .learn-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .learn-table th { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .learn-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; line-height: 1.5; }
+  .learn-table tr:last-child td { border-bottom: none; }
+  .learn-table td:first-child { font-family: var(--mono); font-size: 11px; color: var(--text); white-space: nowrap; }
+  .learn-table tr:hover td { background: var(--bg3); }
+  .learn-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+  .learn-flow-step { font-family: var(--mono); font-size: 11px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; color: var(--text2); }
+  .learn-flow-arrow { color: var(--text3); font-size: 12px; }
+  .learn-tip { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.25); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #79c0ff; margin-top: 12px; line-height: 1.6; }
+  .learn-tip::before { content: "💡 "; }
+  .tag-basics   { color: #58a6ff; border-color: #1f6feb; background: rgba(31,111,235,0.1); }
+  .tag-hardware { color: #d29922; border-color: #9e6a03; background: rgba(210,153,34,0.1); }
+  .tag-software { color: #3fb950; border-color: #238636; background: rgba(63,185,80,0.1); }
+  .tag-comms    { color: #bc8cff; border-color: #8957e5; background: rgba(137,87,229,0.1); }
+  .tag-pcb      { color: #ff7b72; border-color: #b62324; background: rgba(248,81,73,0.1); }
+  .tag-practical{ color: #ffa657; border-color: #b45309; background: rgba(180,83,9,0.1); }
+
+
+  /* LEARN VISUAL COMPONENTS */
+  .lv-wrap { padding: 4px 0; }
+  .lv-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-bottom: 8px; margin-top: 4px; }
+  .lv-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lv-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  /* SI Prefix */
+  .lv-prefix-row { display: flex; gap: 3px; flex-wrap: wrap; }
+  .lv-prefix { border-radius: 6px; padding: 6px 8px; text-align: center; flex: 1; min-width: 44px; }
+  .lv-p-val { font-family: var(--mono); font-size: 10px; color: #cae8ff; margin-bottom: 2px; }
+  .lv-p-name { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #fff; }
+  .lv-conv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .lv-conv-card { background: var(--bg3); border: 1px solid; border-radius: 8px; padding: 10px 12px; }
+  .lv-cc-top { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .lv-cc-row { font-family: var(--mono); font-size: 11px; color: var(--text2); margin-bottom: 2px; }
+
+  /* Ohm's Law */
+  .lv-formula-list { display: flex; flex-direction: column; gap: 6px; }
+  .lv-formula { font-family: var(--mono); font-size: 14px; color: var(--text); background: var(--bg3); padding: 6px 12px; border-radius: 6px; }
+  .lv-f-v { color: #58a6ff; font-weight: 700; }
+  .lv-f-i { color: #3fb950; font-weight: 700; }
+  .lv-f-r { color: #d29922; font-weight: 700; }
+  .lv-kvl-box { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .lv-law { background: var(--bg3); border-radius: 6px; padding: 8px 10px; font-size: 12px; color: var(--text2); }
+  .lv-law-name { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #ffa657; margin-right: 6px; }
+
+  /* Transistors */
+  .lv-chip-row { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+  .lv-chip { font-size: 11px; color: var(--text2); background: var(--bg3); border: 1px solid; border-radius: 5px; padding: 4px 8px; }
+  .lv-compare-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .lv-ct-row { display: grid; gap: 0; border-bottom: 1px solid var(--border); }
+  .lv-ct-row > div { padding: 7px 10px; color: var(--text2); line-height: 1.5; }
+  .lv-ct-row:last-child { border-bottom: none; }
+  .lv-ct-row > div:first-child { font-family: var(--mono); font-size: 11px; color: var(--text); }
+  .lv-ct-head { background: var(--bg3); }
+  .lv-ct-head > div { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); }
+  .lv-ct-row:hover > div { background: var(--bg3); }
+  /* 2-col compare */
+  .lv-ct-row:not(.lv-ct-5col) { grid-template-columns: 1fr 1fr; }
+  .lv-ct-5col { grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; }
+
+  /* Circuit series/parallel */
+  .lv-info-box { font-family: var(--mono); font-size: 11px; color: var(--text2); background: var(--bg3); border-radius: 6px; padding: 8px 10px; margin-top: 8px; line-height: 1.6; }
+
+  /* CPU */
+  .lv-cpu-grid { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lv-cpu-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .lv-cpu-title { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .lv-cpu-desc { font-size: 10px; color: var(--text2); max-width: 100px; }
+  .lv-cpu-arrow { font-size: 16px; color: var(--text3); }
+  .lv-cpu-main { background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px; padding: 12px; }
+  .lv-cpu-inner { display: flex; flex-direction: column; gap: 4px; }
+  .lv-cpu-inner-arrow { text-align: center; color: var(--text3); font-size: 12px; }
+  .lv-tip-row { font-size: 12px; color: var(--text2); background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 8px; padding: 10px 14px; line-height: 1.6; }
+
+  /* Platform cards */
+  .lv-platform { background: var(--bg3); border: 2px solid; border-radius: 10px; padding: 14px; text-align: center; }
+  .lv-platform-name { font-family: var(--mono); font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .lv-platform-icon { font-size: 24px; margin-bottom: 8px; }
+  .lv-platform-spec { font-size: 11px; color: var(--text2); margin-bottom: 3px; font-family: var(--mono); }
+  .lv-platform-tag { font-size: 10px; padding: 3px 8px; border-radius: 10px; margin-top: 8px; display: inline-block; font-family: var(--mono); }
+
+  /* Protocol stack */
+  .lv-stack { display: flex; flex-direction: column; gap: 0; }
+  .lv-stack-item { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border: 1px solid; border-radius: 6px; margin-bottom: 2px; }
+  .lv-si-proto { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); min-width: 52px; }
+  .lv-si-desc { font-size: 12px; color: var(--text2); line-height: 1.4; }
+  .lv-stack-arrow { text-align: center; font-size: 11px; color: var(--text3); font-family: var(--mono); padding: 2px 0; }
+
+  /* Diff pairs */
+  .lv-tip-inner { font-size: 12px; color: #79c0ff; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 8px; padding: 10px 14px; line-height: 1.6; }
+
+  /* Capacitors */
+  .lv-benefit-list { display: flex; flex-direction: column; gap: 6px; }
+  .lv-benefit { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text2); background: var(--bg3); border-radius: 6px; padding: 8px 10px; }
+  .lv-b-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #3fb950; background: rgba(63,185,80,0.15); border-radius: 4px; padding: 0 6px; flex-shrink: 0; }
+
+  /* Soldering stages */
+  .lv-stage-box { border: 1px solid; border-radius: 8px; padding: 12px; }
+  .lv-stage-row { display: flex; align-items: center; gap: 12px; }
+  .lv-stage-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .lv-stage-arrow { text-align: center; color: var(--text3); font-size: 12px; padding: 4px 0; }
+
+  /* Temperature sensors */
+  .lv-sensor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lv-sensor-card { background: var(--bg3); border: 1px solid; border-radius: 8px; padding: 12px; }
+  .lv-sensor-name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .lv-sensor-type { font-size: 10px; color: var(--text3); font-family: var(--mono); margin-bottom: 6px; }
+  .lv-sensor-detail { font-size: 11px; color: var(--text2); line-height: 1.6; margin-bottom: 6px; }
+  .lv-sensor-use { font-size: 10px; color: #58a6ff; font-family: var(--mono); background: rgba(88,166,255,0.1); padding: 3px 6px; border-radius: 4px; display: inline-block; }
+
+  /* WiFi bands */
+  .lv-band-stack { display: flex; flex-direction: column; gap: 4px; }
+  .lv-band { border-radius: 6px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; }
+  .lv-band-freq { font-family: var(--mono); font-size: 12px; font-weight: 700; color: #fff; min-width: 110px; flex-shrink: 0; }
+  .lv-band-info { font-size: 11px; color: #e6edf3; line-height: 1.5; }
+  .lv-feature-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .lv-feature { display: flex; gap: 10px; font-size: 12px; color: var(--text2); background: var(--bg3); border-radius: 6px; padding: 8px 10px; align-items: flex-start; }
+  .lv-feat-name { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #d29922; min-width: 140px; flex-shrink: 0; }
+
+  /* Sources */
+  .lv-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .lv-source { font-family: var(--mono); font-size: 10px; color: var(--text3); background: var(--bg3); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; }
+  .lv-source::before { content: '📚 '; }
+
+  /* Transistor compare — 3 col */
+  .lv-ct-row.lv-3col-row { grid-template-columns: 1fr 1fr 1fr; }
+
+  @media (max-width: 680px) {
+    .lv-2col, .lv-3col, .lv-sensor-grid, .lv-conv-grid { grid-template-columns: 1fr; }
+    .lv-cpu-grid { flex-direction: column; }
+  }
+
+
+  /* SCHEDULE GRID */
+  .sched-grid { display: grid; grid-template-columns: 80px repeat(5, 1fr); gap: 2px; font-family: var(--mono); font-size: 11px; }
+  .sched-header { background: var(--bg3); padding: 6px 8px; text-align: center; font-weight: 700; color: var(--text3); border-radius: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sched-time { background: var(--bg3); padding: 6px 8px; text-align: right; color: var(--text3); font-size: 10px; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; }
+  .sched-time-hours { font-size: 9px; color: var(--text3); }
+  .sched-cell { min-height: 48px; border-radius: 4px; background: var(--bg3); border: 1px solid var(--border); }
+  .sched-course { border-radius: 4px; padding: 5px 7px; height: 100%; display: flex; flex-direction: column; justify-content: center; cursor: pointer; transition: opacity 0.15s; }
+  .sched-course:hover { opacity: 0.8; }
+  .sched-course-name { font-size: 10px; font-weight: 700; color: #fff; line-height: 1.3; }
+  .sched-course-code { font-size: 9px; color: rgba(255,255,255,0.65); margin-top: 2px; }
+  .sched-mandatory { }
+  .sched-optional { opacity: 0.65; border: 1px dashed rgba(255,255,255,0.3); }
+  .sched-legend { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--text3); flex-wrap: wrap; }
+  .sched-legend-item { display: flex; align-items: center; gap: 5px; }
+  .sched-legend-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+
+  /* STUDY TAB */
+  /* STUDY TAB */
+  .study-wrap { max-width: 900px; }
+  .study-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 12px; }
+  .study-title { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--text); }
+  .study-subtitle { font-size: 13px; color: var(--text2); margin-top: 4px; }
+  .study-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .study-badge { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid; }
+  .study-section { margin-bottom: 2.5rem; }
+  .study-section-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 1rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* TIMELINE */
+  .study-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .study-q { border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+  .study-q-header { padding: 10px 14px; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .study-q-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .study-course-card { border-radius: 7px; padding: 10px 12px; border: 2px solid; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; position: relative; }
+  .study-course-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .study-course-card:active { transform: scale(0.98); }
+  .study-cc-click-hint { font-family: var(--mono); font-size: 9px; color: rgba(255,255,255,0.5); margin-top: 6px; display: flex; align-items: center; gap: 3px; }
+  .study-cc-name { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 3px; }
+  .study-cc-code { font-size: 10px; opacity: 0.7; font-family: var(--mono); }
+  .study-cc-meta { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+  .study-cc-chip { font-family: var(--mono); font-size: 9px; padding: 1px 6px; border-radius: 3px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+  .study-empty-q { font-family: var(--mono); font-size: 11px; color: var(--text3); padding: 10px; text-align: center; border: 1px dashed var(--border); border-radius: 6px; }
+
+  /* WORKLOAD */
+  .study-workload { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 2rem; }
+  .study-wl-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .study-wl-bar-wrap { width: 100%; background: var(--bg3); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column-reverse; }
+  .study-wl-bar { width: 100%; transition: height 0.5s; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .study-wl-label { font-family: var(--mono); font-size: 10px; color: var(--text3); }
+  .study-wl-credits { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); }
+
+  /* DETAIL PANEL */
+  .study-detail { background: var(--bg2); border: 1px solid var(--accent); border-radius: 10px; padding: 18px 20px; margin-bottom: 2rem; display: none; }
+  .study-detail.visible { display: block; }
+  .study-detail-title { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .study-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .study-detail-item { }
+  .study-detail-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 3px; }
+  .study-detail-value { font-size: 13px; color: var(--text2); }
+  .study-detail-neg { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.25); border-radius: 6px; padding: 8px 12px; margin-top: 10px; font-size: 12px; color: #ffa198; line-height: 1.6; }
+  .study-detail-neg::before { content: "⚠️ Watch out: "; font-weight: 700; }
+  .study-link { font-family: var(--mono); font-size: 11px; color: var(--accent); text-decoration: none; }
+  .study-link:hover { text-decoration: underline; }
+
+  /* CHOICE COURSES */
+  .study-choices-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+  .study-choice-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; transition: border-color 0.15s; }
+  .study-choice-card:hover { border-color: var(--border2); }
+  .study-choice-name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .study-choice-meta { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+
+  @media (max-width: 700px) {
+    .study-timeline { grid-template-columns: 1fr 1fr; }
+    .study-detail-grid { grid-template-columns: 1fr; }
+  }
+
+  /* MINDMAP */
+  #mindmap-app { width: 100%; height: calc(100vh - 180px); min-height: 600px; position: relative; overflow: hidden; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; }
+  #mm-canvas { width: 100%; height: 100%; cursor: grab; }
+  #mm-canvas:active { cursor: grabbing; }
+  .mm-toolbar { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 10; }
+  .mm-btn { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg3); color: var(--text2); cursor: pointer; transition: all 0.15s; }
+  .mm-btn:hover { border-color: var(--accent); color: var(--text); }
+  .mm-hint { position: absolute; bottom: 12px; left: 12px; font-family: var(--mono); font-size: 10px; color: var(--text3); }
+
   /* MODAL */
   .priv-tab { font-family: var(--mono); font-size: 13px; color: var(--text2); padding: 10px 20px; cursor: pointer; border: none; border-bottom: 2px solid transparent; background: none; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s; }
   .priv-tab:hover { color: var(--text); }
@@ -170,70 +410,45 @@
   <!-- PRIVATE TABS -->
   <div style="border-bottom:1px solid var(--border);margin-bottom:2rem;">
     <div style="display:flex;gap:0;">
-      <button class="priv-tab active" data-ptab="dashboard">📋 Dashboard</button>
-      <button class="priv-tab" data-ptab="research">🔬 Research</button>
+      <button class="priv-tab active" data-ptab="research">🔬 Research</button>
+      <button class="priv-tab" data-ptab="mindmap">🧠 Mind Map</button>
+      <button class="priv-tab" data-ptab="learn">📖 Learn</button>
+      <button class="priv-tab" data-ptab="study">🎓 Pre-master</button>
+      <button class="priv-tab" data-ptab="notes">📝 Notes</button>
     </div>
   </div>
-  <div id="ptab-dashboard">
-
-  <!-- TOOLS WISHLIST -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">🛒 Tools Wishlist <span class="count" id="wish-count">0</span></div>
-      <button class="add-btn" onclick="openModal('wish')">+ Add item</button>
+  <!-- RESEARCH TAB (default) -->
+  <div id="ptab-research">
+    <div id="research-app">
+      <p style="font-family:var(--mono);font-size:13px;color:var(--text3);">Loading...</p>
     </div>
-    <div class="item-list" id="wish-list"></div>
   </div>
 
-  <!-- EQUIPMENT I OWN -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">🔧 My Equipment <span class="count" id="equip-count">0</span></div>
-      <button class="add-btn" onclick="openModal('equip')">+ Add item</button>
-    </div>
-    <div class="item-list" id="equip-list"></div>
+  <!-- MINDMAP TAB -->
+  <div id="ptab-mindmap" style="display:none;">
+    <div id="mindmap-app"></div>
   </div>
 
-  <!-- NOTES -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">📝 Notes <span class="count" id="notes-count">0</span></div>
-      <button class="add-btn" onclick="openModal('note')">+ Add note</button>
-    </div>
-    <div class="item-list" id="notes-list"></div>
+  <!-- LEARN TAB -->
+  <div id="ptab-learn" style="display:none;">
+    <div id="learn-app"></div>
   </div>
-</div>
 
-<!-- MODAL -->
-<div class="modal-bg" id="modal">
-  <div class="modal">
-    <h3 id="modal-title">Add item</h3>
-    <div class="form-group"><label>Name</label><input type="text" id="f-name" placeholder="e.g. Hakko FX-888D"></div>
-    <div class="form-group"><label>Notes</label><textarea id="f-note" placeholder="Any details..."></textarea></div>
-    <div class="form-group" id="f-link-group"><label>Link (optional)</label><input type="url" id="f-link" placeholder="https://..."></div>
-    <div class="form-group" id="f-priority-group"><label>Priority</label>
-      <select id="f-priority">
-        <option value="high">🔴 High</option>
-        <option value="medium" selected>🟡 Medium</option>
-        <option value="low">⚪ Low</option>
-      </select>
+  <!-- STUDY TAB -->
+  <div id="ptab-study" style="display:none;">
+    <div id="study-app"></div>
+  </div>
+
+  <!-- NOTES TAB -->
+  <div id="ptab-notes" style="display:none;">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">📝 Notes <span class="count" id="notes-count">0</span></div>
+        <button class="add-btn" onclick="openModal('note')">+ Add note</button>
+      </div>
+      <div class="item-list" id="notes-list"></div>
     </div>
-    <div class="form-group" id="f-cat-group"><label>Category</label>
-      <select id="f-cat">
-        <option value="Soldering">Soldering</option>
-        <option value="3D Printing">3D Printing</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Measurement">Measurement</option>
-        <option value="Hand Tools">Hand Tools</option>
-        <option value="Software">Software</option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
-    <div class="modal-actions">
-      <button onclick="closeModal()">Cancel</button>
-      <button class="save" onclick="saveItem()">Save</button>
-    </div>
-  </div><!-- end ptab-dashboard -->
+  </div>
 
   <!-- RESEARCH TAB -->
   <div id="ptab-research" style="display:none;">
@@ -261,14 +476,33 @@ function tryLogin() {
   if (val === PASSWORD) {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('main-content').style.display = 'block';
-    render();
-    resDB = loadResDB();
+    initPrivate();
   } else {
     const inp = document.getElementById('pwInput');
     inp.classList.add('error');
     document.getElementById('errMsg').textContent = 'Incorrect password.';
     setTimeout(() => { inp.classList.remove('error'); inp.value=''; }, 600);
   }
+}
+
+function renderNotes() {
+  const items = load('notes');
+  const el = document.getElementById('notes-list');
+  const countEl = document.getElementById('notes-count');
+  if (!el) return;
+  if (countEl) countEl.textContent = items.length;
+  if (!items.length) { el.innerHTML = '<div class="empty-state">No notes yet — click + to add</div>'; return; }
+  el.innerHTML = items.map((item, i) => `<div class="item-row">
+    <div class="item-body">
+      <div class="item-name">${esc(item.name)}</div>
+      ${item.note ? `<div class="item-note">${esc(item.note)}</div>` : ''}
+      ${item.link ? `<a class="item-link" href="${esc(item.link)}" target="_blank">🔗 Link ↗</a>` : ''}
+    </div>
+    <div class="item-actions">
+      <button class="icon-btn" onclick="editItem('note',${i})">✏️</button>
+      <button class="icon-btn del" onclick="deleteItem('note',${i})">✕</button>
+    </div>
+  </div>`).join('');
 }
 
 function logout() {
@@ -279,11 +513,6 @@ function logout() {
 }
 
 // Render
-function render() {
-  renderList('wish', load('wish'), renderWishItem);
-  renderList('equip', load('equip'), renderEquipItem);
-  renderList('note', load('notes'), renderNoteItem);
-}
 
 function renderList(key, items, renderFn) {
   const listId = key === 'note' ? 'notes-list' : key + '-list';
@@ -400,13 +629,13 @@ function deleteItem(type, i) {
   const items = load(key);
   items.splice(i, 1);
   save(key, items);
-  render();
+  renderNotes();
 }
 
 function editItem(type, i) { openModal(type, i); }
 
-// Close modal on bg click
-document.getElementById('modal').addEventListener('click', e => { if(e.target===document.getElementById('modal')) closeModal(); });
+// Close modal on bg click - deferred until modal exists
+document.addEventListener('click', e => { if(e.target && e.target.id==='modal') closeModal(); if(e.target && e.target.id==='res-modal') closeResModal(); });
 
   /* ── PRIVATE TAB SWITCHING ── */
   document.querySelectorAll('.priv-tab').forEach(tab => {
@@ -414,9 +643,14 @@ document.getElementById('modal').addEventListener('click', e => { if(e.target===
       document.querySelectorAll('.priv-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       const ptab = tab.dataset.ptab;
-      document.getElementById('ptab-dashboard').style.display = ptab === 'dashboard' ? 'block' : 'none';
-      document.getElementById('ptab-research').style.display  = ptab === 'research'  ? 'block' : 'none';
-      if (ptab === 'research') renderResearch();
+      document.getElementById('ptab-research').style.display = ptab === 'research' ? 'block' : 'none';
+      document.getElementById('ptab-mindmap').style.display  = ptab === 'mindmap'  ? 'block' : 'none';
+      document.getElementById('ptab-learn').style.display    = ptab === 'learn'    ? 'block' : 'none';
+      document.getElementById('ptab-study').style.display    = ptab === 'study'    ? 'block' : 'none';
+      document.getElementById('ptab-notes').style.display    = ptab === 'notes'    ? 'block' : 'none';
+      if (ptab === 'mindmap') initMindmap();
+      if (ptab === 'learn') initLearn();
+      if (ptab === 'study') initStudy();
     });
   });
 
@@ -427,6 +661,12 @@ document.getElementById('modal').addEventListener('click', e => { if(e.target===
     { id: 'tools',      label: '🛠️ Tools' },
     { id: 'topics',     label: '📚 Topics' },
   ];
+
+  function initPrivate() {
+    resDB = loadResDB();
+    renderNotes();
+    renderResearch();
+  }
 
   const SEED_ENTRIES = [
     { id:'s1',  cat:'protocols',  title:'I²C',            body:'Two-wire serial (SDA+SCL). Multi-master/slave. 100kHz standard, 400kHz fast mode. Used in: BME680, DS3231, MCP23017, FT6336, AS5600L.',  tags:['serial','sensor'], links:[], used:true },
@@ -448,17 +688,19 @@ document.getElementById('modal').addEventListener('click', e => { if(e.target===
     try {
       const s = JSON.parse(localStorage.getItem('resdb'));
       if (s && s.length) return s;
+      // Save seed data for future edits
+      try { localStorage.setItem('resdb', JSON.stringify(SEED_ENTRIES)); } catch {}
     } catch {}
     return [...SEED_ENTRIES];
   }
   function saveResDB(db) { try { localStorage.setItem('resdb', JSON.stringify(db)); } catch {} }
 
-  let resDB = [];
+  let resDB = [...SEED_ENTRIES];
   let resActiveCat = 'all';
   let resSearch = '';
 
   function renderResearch() {
-    if (!resDB.length) resDB = loadResDB();
+    if (!resDB || !resDB.length) resDB = loadResDB();
     const app = document.getElementById('research-app');
     if (!app) return;
     const counts = {};
@@ -550,6 +792,1588 @@ document.getElementById('modal').addEventListener('click', e => { if(e.target===
   function editResEntry(id) { openResModal(id); }
   function deleteResEntry(id) { resDB=resDB.filter(e=>e.id!==id); saveResDB(resDB); renderResearch(); }
 
+  /* ── MINDMAP v2 ── */
+  const MM_DATA = {
+    id:'root', label:'Electronics', color:'#58a6ff', textColor:'#fff', children:[
+      { id:'dsp', label:'Digital Signal Processing', color:'#1f6feb', textColor:'#79c0ff', side:'right', children:[
+        { id:'mem', label:'Memories', color:'#0d419d', textColor:'#a5d6ff', children:[
+          { id:'ram', label:'RAM', color:'#0a2d6b', textColor:'#cae8ff', children:[
+            {id:'sram',label:'SRAM',color:'#051d44',textColor:'#e6f4ff'},
+            {id:'dram',label:'DRAM',color:'#051d44',textColor:'#e6f4ff'},
+            {id:'sdram',label:'SDRAM',color:'#051d44',textColor:'#e6f4ff'}
+          ]},
+          { id:'flash', label:'Flash', color:'#0a2d6b', textColor:'#cae8ff', children:[
+            {id:'sdcart',label:'SD cards',color:'#051d44',textColor:'#e6f4ff'},
+            {id:'nornand',label:'NOR/NAND',color:'#051d44',textColor:'#e6f4ff'},
+            {id:'spiflash',label:'SPI Flash',color:'#051d44',textColor:'#e6f4ff'}
+          ]},
+          {id:'eeprom',label:'EEPROM',color:'#0a2d6b',textColor:'#cae8ff'}
+        ]},
+        { id:'fpga', label:'FPGAs', color:'#0d419d', textColor:'#a5d6ff', children:[
+          {id:'vhdl',label:'VHDL / Verilog',color:'#0a2d6b',textColor:'#cae8ff'}
+        ]},
+        { id:'logic', label:'Logic gates', color:'#0d419d', textColor:'#a5d6ff', children:[
+          {id:'andor',label:'AND / OR / NOT',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'flipflop',label:'FlipFlops / Counters',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'adder',label:'Adders / Mux / Encoders',color:'#0a2d6b',textColor:'#cae8ff'}
+        ]},
+        { id:'proc', label:'Processors & MCUs', color:'#0d419d', textColor:'#a5d6ff', children:[
+          {id:'arduino',label:'Arduino (ATmega)',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'esp32mm',label:'ESP32',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'stm32mm',label:'STM32',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'rpi',label:'Raspberry Pi',color:'#0a2d6b',textColor:'#cae8ff'}
+        ]},
+        { id:'adcdac', label:'ADCs & DACs', color:'#0d419d', textColor:'#a5d6ff', children:[
+          {id:'dac_type',label:'DAC: R-2R, current-steering',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'adc_type',label:'ADC: SAR, Sigma-Delta, Pipeline',color:'#0a2d6b',textColor:'#cae8ff'},
+          {id:'noise_adc',label:'Noise: ENOB, SINAD, SNR',color:'#0a2d6b',textColor:'#cae8ff'}
+        ]}
+      ]},
+      { id:'analog', label:'Analog Signal Processing', color:'#6e40c9', textColor:'#d2a8ff', side:'right', children:[
+        { id:'filters', label:'Filters', color:'#4e2d9e', textColor:'#d2a8ff', children:[
+          {id:'passive',label:'Passive: RC / LC / RLC',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'filter_types',label:'Low / High / Band pass & stop',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'active',label:'Active: Butterworth / Bessel / Chebyshev',color:'#3a1f7a',textColor:'#e2c5ff'}
+        ]},
+        { id:'noise_dist', label:'Noise & Distortion', color:'#4e2d9e', textColor:'#d2a8ff', children:[
+          {id:'thd',label:'THD / IMD / SFDR',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'thermal_n',label:'Thermal noise √4kTRB',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'flicker',label:'1/f flicker / Shot / Popcorn',color:'#3a1f7a',textColor:'#e2c5ff'}
+        ]},
+        { id:'amp', label:'Amplifiers', color:'#4e2d9e', textColor:'#d2a8ff', children:[
+          {id:'opamps',label:'OpAmps',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'instr',label:'Instrumental',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'audio_amp',label:'Audio',color:'#3a1f7a',textColor:'#e2c5ff'}
+        ]},
+        { id:'bias', label:'Biasing', color:'#4e2d9e', textColor:'#d2a8ff', children:[
+          {id:'bandgap',label:'References: Bandgap / Buried zener',color:'#3a1f7a',textColor:'#e2c5ff'},
+          {id:'thermic',label:'Thermic drift: TCR / Op-Amps',color:'#3a1f7a',textColor:'#e2c5ff'}
+        ]},
+        {id:'osc',label:'Oscillators & signal generators',color:'#4e2d9e',textColor:'#d2a8ff'}
+      ]},
+      { id:'power', label:'Power', color:'#b45309', textColor:'#fcd34d', side:'left', children:[
+        { id:'conv', label:'Converters', color:'#92400e', textColor:'#fde68a', children:[
+          {id:'acdc',label:'AC-DC (rectifiers)',color:'#78350f',textColor:'#fef3c7'},
+          {id:'dcdc',label:'DC-DC (buck / boost)',color:'#78350f',textColor:'#fef3c7'},
+          {id:'acac',label:'AC-AC (inverters)',color:'#78350f',textColor:'#fef3c7'}
+        ]},
+        { id:'motordrv', label:'Motor drivers', color:'#92400e', textColor:'#fde68a', children:[
+          {id:'pwm_drv',label:'PWM',color:'#78350f',textColor:'#fef3c7'},
+          {id:'inverters',label:'Inverters',color:'#78350f',textColor:'#fef3c7'}
+        ]},
+        { id:'energy', label:'Energy harvesting', color:'#92400e', textColor:'#fde68a', children:[
+          {id:'solar',label:'Solar',color:'#78350f',textColor:'#fef3c7'},
+          {id:'thermal_e',label:'Thermal',color:'#78350f',textColor:'#fef3c7'},
+          {id:'wind',label:'Wind',color:'#78350f',textColor:'#fef3c7'},
+          {id:'hydrogen',label:'Hydrogen',color:'#78350f',textColor:'#fef3c7'}
+        ]}
+      ]},
+      { id:'sensors', label:'Sensors', color:'#166534', textColor:'#86efac', side:'left', children:[
+        {id:'temp_s',label:'Temperature',color:'#14532d',textColor:'#bbf7d0'},
+        {id:'press_s',label:'Pressure',color:'#14532d',textColor:'#bbf7d0'},
+        {id:'motion_s',label:'Motion',color:'#14532d',textColor:'#bbf7d0'},
+        {id:'light_s',label:'Light',color:'#14532d',textColor:'#bbf7d0'}
+      ]},
+      { id:'embedded', label:'Embedded systems', color:'#991b1b', textColor:'#fca5a5', side:'left', children:[
+        {id:'iot',label:'IoT devices',color:'#7f1d1d',textColor:'#fecaca'},
+        {id:'robotics',label:'Robotics',color:'#7f1d1d',textColor:'#fecaca'},
+        {id:'motion_e',label:'Motion',color:'#7f1d1d',textColor:'#fecaca'},
+        {id:'light_e',label:'Light',color:'#7f1d1d',textColor:'#fecaca'}
+      ]},
+      { id:'autocontrol', label:'Automation & Control', color:'#7c3aed', textColor:'#c4b5fd', side:'left', children:[
+        { id:'feedback', label:'Feedback systems', color:'#5b21b6', textColor:'#ddd6fe', children:[
+          {id:'pid',label:'PID control',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'closedloop',label:'Closed-loop',color:'#4c1d95',textColor:'#ede9fe'}
+        ]},
+        { id:'industrial', label:'Industrial automation', color:'#5b21b6', textColor:'#ddd6fe', children:[
+          {id:'plc',label:'PLC',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'scada',label:'SCADA',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'hmi',label:'HMI',color:'#4c1d95',textColor:'#ede9fe'}
+        ]},
+        { id:'motion_ctrl', label:'Motion control', color:'#5b21b6', textColor:'#ddd6fe', children:[
+          {id:'servo',label:'Servo drivers',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'stepper_ctrl',label:'Stepper controllers',color:'#4c1d95',textColor:'#ede9fe'}
+        ]},
+        { id:'process', label:'Process control', color:'#5b21b6', textColor:'#ddd6fe', children:[
+          {id:'temp_ctrl',label:'Temperature',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'press_ctrl',label:'Pressure',color:'#4c1d95',textColor:'#ede9fe'},
+          {id:'flow',label:'Flow regulation',color:'#4c1d95',textColor:'#ede9fe'}
+        ]}
+      ]},
+      { id:'comms', label:'Communication Interfaces', color:'#0f766e', textColor:'#99f6e4', side:'right', children:[
+        { id:'wireless', label:'Wireless', color:'#0d5e58', textColor:'#a7f3d0', children:[
+          {id:'bt',label:'Bluetooth 2.4GHz · 5-100m',color:'#064e3b',textColor:'#d1fae5'},
+          {id:'wifi',label:'WiFi 2.4/5/6GHz · 10-100m',color:'#064e3b',textColor:'#d1fae5'},
+          {id:'lora',label:'LoRa 433/868/915MHz · 10km',color:'#064e3b',textColor:'#d1fae5'},
+          {id:'zigbee',label:'ZigBee 2.4GHz · 10-100m',color:'#064e3b',textColor:'#d1fae5'}
+        ]},
+        { id:'wired', label:'Wired', color:'#0d5e58', textColor:'#a7f3d0', children:[
+          { id:'lowspeed', label:'Low-speed', color:'#064e3b', textColor:'#d1fae5', children:[
+            {id:'uart_w',label:'UART 0.1k–3 Mb/s',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'i2c_w',label:'I²C 100k–1 Mb/s',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'modbus',label:'PMbus / SMbus',color:'#022c22',textColor:'#ecfdf5'}
+          ]},
+          { id:'midspeed', label:'Mid-speed', color:'#064e3b', textColor:'#d1fae5', children:[
+            {id:'can',label:'CAN 125k–8 Mb/s',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'spi_w',label:'SPI 1–50 Mb/s',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'rs485',label:'RS-485',color:'#022c22',textColor:'#ecfdf5'}
+          ]},
+          { id:'highspeed', label:'High-speed', color:'#064e3b', textColor:'#d1fae5', children:[
+            {id:'usb',label:'USB',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'eth',label:'Ethernet',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'pcie',label:'PCIe',color:'#022c22',textColor:'#ecfdf5'},
+            {id:'mipi',label:'MIPI',color:'#022c22',textColor:'#ecfdf5'}
+          ]}
+        ]}
+      ]}
+    ]
+  };
+
+  let mmInitialized = false;
+  let mmTransform = { x: 0, y: 0, scale: 0.65 };
+  let mmDragging = false, mmDragStart = {x:0,y:0};
+  let mmCollapsed = new Set();
+  let mmCanvas, mmCtx, mmNodes = [], mmEdges = [];
+
+  const MM_NODE_H = 28;
+  const MM_NODE_PAD_X = 14;
+  const MM_FONT_SIZE = 11;
+  const MM_V_GAP = 10;
+  const MM_H_GAP = 52;
+
+  function mmTextWidth(label) {
+    return label.length * 6.5 + MM_NODE_PAD_X * 2;
+  }
+
+  function mmSubtreeHeight(node) {
+    if (!node.children || !node.children.length || mmCollapsed.has(node.id)) return MM_NODE_H;
+    const childH = node.children.reduce((sum, c) => sum + mmSubtreeHeight(c) + MM_V_GAP, -MM_V_GAP);
+    return Math.max(MM_NODE_H, childH);
+  }
+
+  function layoutTree(node, x, y, dir) {
+    // dir: 1 = right, -1 = left
+    const w = Math.max(mmTextWidth(node.label), 90);
+    const h = MM_NODE_H;
+    mmNodes.push({ id:node.id, label:node.label, x, y, w, h, color:node.color, textColor:node.textColor||'#fff', hasChildren:!!(node.children&&node.children.length), dir });
+
+    if (!node.children || !node.children.length || mmCollapsed.has(node.id)) return;
+
+    const totalH = mmSubtreeHeight(node) - MM_NODE_H;
+    let cy = y - totalH / 2 + MM_NODE_H / 2;
+    const nx = x + dir * (w / 2 + MM_H_GAP + 40);
+
+    node.children.forEach(child => {
+      const ch = mmSubtreeHeight(child);
+      const childY = cy + ch / 2;
+      mmEdges.push({ from: node.id, to: child.id, fromX: x + dir*w/2, fromY: y, toX: nx - dir*Math.max(mmTextWidth(child.label),90)/2, toY: childY, color: child.color || node.color });
+      layoutTree(child, nx, childY, dir);
+      cy += ch + MM_V_GAP;
+    });
+  }
+
+  function mmLayout() {
+    mmNodes = []; mmEdges = [];
+    if (!mmCanvas) return;
+    const cx = 0, cy = 0;
+    const rootW = Math.max(mmTextWidth(MM_DATA.label), 130);
+
+    // Split children into left and right
+    const right = MM_DATA.children.filter(c => c.side === 'right');
+    const left  = MM_DATA.children.filter(c => c.side === 'left');
+    const neither = MM_DATA.children.filter(c => !c.side);
+    // Distribute neither evenly
+    neither.forEach((c,i) => { c.side = i%2===0?'right':'left'; });
+
+    const rightChildren = [...right, ...neither.filter(c=>c.side==='right')];
+    const leftChildren  = [...left,  ...neither.filter(c=>c.side==='left')];
+
+    mmNodes.push({ id:'root', label:MM_DATA.label, x:cx, y:cy, w:Math.max(mmTextWidth(MM_DATA.label),130), h:36, color:MM_DATA.color, textColor:'#fff', hasChildren:true, dir:0, isRoot:true });
+
+    // Layout right side
+    const totalRightH = rightChildren.reduce((s,c)=>s+mmSubtreeHeight(c)+MM_V_GAP*3,-MM_V_GAP*3);
+    let ry = cy - totalRightH/2;
+    rightChildren.forEach(child => {
+      const ch = mmSubtreeHeight(child);
+      const childY = ry + ch/2;
+      const childW = Math.max(mmTextWidth(child.label),90);
+      mmEdges.push({from:'root',to:child.id,fromX:cx+65,fromY:cy,toX:cx+65+MM_H_GAP+childW/2,toY:childY,color:child.color});
+      layoutTree(child, cx+65+MM_H_GAP+childW/2, childY, 1);
+      ry += ch + MM_V_GAP*3;
+    });
+
+    // Layout left side
+    const totalLeftH = leftChildren.reduce((s,c)=>s+mmSubtreeHeight(c)+MM_V_GAP*3,-MM_V_GAP*3);
+    let ly = cy - totalLeftH/2;
+    leftChildren.forEach(child => {
+      const ch = mmSubtreeHeight(child);
+      const childY = ly + ch/2;
+      const childW = Math.max(mmTextWidth(child.label),90);
+      mmEdges.push({from:'root',to:child.id,fromX:cx-65,fromY:cy,toX:cx-65-MM_H_GAP-childW/2,toY:childY,color:child.color});
+      layoutTree(child, cx-65-MM_H_GAP-childW/2, childY, -1);
+      ly += ch + MM_V_GAP*3;
+    });
+  }
+
+  function mmDraw() {
+    if (!mmCtx || !mmCanvas) return;
+    const ctx = mmCtx;
+    ctx.clearRect(0,0,mmCanvas.width,mmCanvas.height);
+
+    // Background grid
+    ctx.save();
+    ctx.translate(mmCanvas.width/2+mmTransform.x, mmCanvas.height/2+mmTransform.y);
+    ctx.scale(mmTransform.scale, mmTransform.scale);
+
+    // Draw edges with bezier curves
+    mmEdges.forEach(e => {
+      const f = mmNodes.find(n=>n.id===e.from);
+      const t = mmNodes.find(n=>n.id===e.to);
+      if (!f||!t) return;
+      const mx = (e.fromX + e.toX) / 2;
+      ctx.beginPath();
+      ctx.moveTo(e.fromX, e.fromY);
+      ctx.bezierCurveTo(mx, e.fromY, mx, e.toY, e.toX, e.toY);
+      ctx.strokeStyle = e.color + 'cc';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    });
+
+    // Draw nodes
+    mmNodes.forEach(n => {
+      const x = n.x - n.w/2, y = n.y - n.h/2;
+      const r = n.isRoot ? 10 : 6;
+
+      // Shadow
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+
+      // Fill
+      ctx.beginPath();
+      ctx.roundRect(x, y, n.w, n.h, r);
+      ctx.fillStyle = n.color;
+      ctx.fill();
+
+      // Border highlight
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = mmCollapsed.has(n.id) ? '#fff4' : (n.textColor||'#fff') + '55';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Text
+      ctx.fillStyle = n.textColor || '#fff';
+      ctx.font = `${n.isRoot ? 'bold ' : ''}${n.isRoot ? 13 : MM_FONT_SIZE}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.label, n.x, n.y, n.w - 10);
+
+      // Expand/collapse indicator
+      if (n.hasChildren && !n.isRoot) {
+        const ind = mmCollapsed.has(n.id) ? '+' : '−';
+        const ix = n.dir >= 0 ? n.x + n.w/2 - 8 : n.x - n.w/2 + 8;
+        ctx.fillStyle = mmCollapsed.has(n.id) ? '#fff' : n.textColor + 'aa';
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(ind, ix, n.y - n.h/2 + 7);
+      }
+    });
+
+    ctx.restore();
+  }
+
+  function initMindmap() {
+    const app = document.getElementById('mindmap-app');
+    if (!app) return;
+    app.innerHTML = `
+      <canvas id="mm-canvas"></canvas>
+      <div class="mm-toolbar">
+        <button class="mm-btn" onclick="mmZoom(1.2)">＋ Zoom in</button>
+        <button class="mm-btn" onclick="mmZoom(0.8)">－ Zoom out</button>
+        <button class="mm-btn" onclick="mmReset()">⌂ Reset</button>
+        <button class="mm-btn" onclick="mmExpandAll()">Expand all</button>
+        <button class="mm-btn" onclick="mmCollapseAll()">Collapse all</button>
+      </div>
+      <div class="mm-hint">Scroll to zoom · Drag to pan · Click node to expand/collapse</div>`;
+    mmCanvas = document.getElementById('mm-canvas');
+    mmCtx = mmCanvas.getContext('2d');
+    mmInitialized = true;
+    resizeMM();
+    window.addEventListener('resize', resizeMM);
+    mmCanvas.addEventListener('wheel', onMMWheel, {passive:false});
+    mmCanvas.addEventListener('mousedown', onMMMousedown);
+    window.addEventListener('mousemove', onMMMousemove);
+    window.addEventListener('mouseup', ()=>mmDragging=false);
+    mmCanvas.addEventListener('click', onMMClick);
+  }
+
+  function resizeMM() {
+    if (!mmCanvas) return;
+    const app = document.getElementById('mindmap-app');
+    mmCanvas.width = app.clientWidth;
+    mmCanvas.height = app.clientHeight;
+    mmLayout(); mmDraw();
+  }
+
+  function mmZoom(f) { mmTransform.scale=Math.min(3,Math.max(0.1,mmTransform.scale*f)); mmDraw(); }
+  function mmReset() { mmTransform={x:0,y:0,scale:0.65}; mmCollapsed=new Set(); mmLayout(); mmDraw(); }
+  function mmExpandAll() { mmCollapsed.clear(); mmLayout(); mmDraw(); }
+  function mmCollapseAll() {
+    function walk(n,d){ if(n.children&&d>0){ mmCollapsed.add(n.id); } if(n.children) n.children.forEach(c=>walk(c,d+1)); }
+    walk(MM_DATA,0); mmLayout(); mmDraw();
+  }
+
+  function onMMWheel(e) { e.preventDefault(); mmZoom(e.deltaY<0?1.1:0.9); }
+  function onMMMousedown(e) { mmDragging=true; mmDragStart={x:e.clientX-mmTransform.x,y:e.clientY-mmTransform.y}; }
+  function onMMMousemove(e) { if(!mmDragging)return; mmTransform.x=e.clientX-mmDragStart.x; mmTransform.y=e.clientY-mmDragStart.y; mmDraw(); }
+  function onMMClick(e) {
+    if(Math.abs(e.clientX-mmDragStart.x-mmTransform.x)>5) return;
+    const rect=mmCanvas.getBoundingClientRect();
+    const mx=(e.clientX-rect.left-mmCanvas.width/2-mmTransform.x)/mmTransform.scale;
+    const my=(e.clientY-rect.top-mmCanvas.height/2-mmTransform.y)/mmTransform.scale;
+    mmNodes.forEach(n=>{
+      if(n.isRoot)return;
+      if(mx>=n.x-n.w/2&&mx<=n.x+n.w/2&&my>=n.y-n.h/2&&my<=n.y+n.h/2&&n.hasChildren){
+        mmCollapsed.has(n.id)?mmCollapsed.delete(n.id):mmCollapsed.add(n.id);
+        mmLayout(); mmDraw();
+      }
+    });
+  }
+
+  /* ── LEARN TAB ── */
+  const LEARN_CARDS = [
+    {
+      id: 'units', num: '01', title: 'Electrical Units & SI Prefixes',
+      cat: 'basics', tag: 'Basics',
+      desc: 'Essential unit conversions and SI prefixes used throughout electronics and electrical engineering.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-title">SI Prefix Scale</div>
+        <div class="lv-prefix-row">
+          <div class="lv-prefix" style="background:#1a3a5c"><div class="lv-p-val">10⁻¹²</div><div class="lv-p-name">p<br>pico</div></div>
+          <div class="lv-prefix" style="background:#1a3a5c"><div class="lv-p-val">10⁻⁹</div><div class="lv-p-name">n<br>nano</div></div>
+          <div class="lv-prefix" style="background:#0d419d"><div class="lv-p-val">10⁻⁶</div><div class="lv-p-name">μ<br>micro</div></div>
+          <div class="lv-prefix" style="background:#0d419d"><div class="lv-p-val">10⁻³</div><div class="lv-p-name">m<br>milli</div></div>
+          <div class="lv-prefix" style="background:#238636;font-weight:700"><div class="lv-p-val">10⁰</div><div class="lv-p-name">base<br>unit</div></div>
+          <div class="lv-prefix" style="background:#9e6a03"><div class="lv-p-val">10³</div><div class="lv-p-name">k<br>kilo</div></div>
+          <div class="lv-prefix" style="background:#9e6a03"><div class="lv-p-val">10⁶</div><div class="lv-p-name">M<br>mega</div></div>
+          <div class="lv-prefix" style="background:#7d2b2b"><div class="lv-p-val">10⁹</div><div class="lv-p-name">G<br>giga</div></div>
+          <div class="lv-prefix" style="background:#7d2b2b"><div class="lv-p-val">10¹²</div><div class="lv-p-name">T<br>tera</div></div>
+        </div>
+        <div class="lv-title" style="margin-top:14px;">Common Conversions</div>
+        <div class="lv-conv-grid">
+          <div class="lv-conv-card" style="border-color:#58a6ff"><div class="lv-cc-top">⚡ Voltage</div><div class="lv-cc-row">1 kV = 1,000 V</div><div class="lv-cc-row">1 mV = 0.001 V</div></div>
+          <div class="lv-conv-card" style="border-color:#3fb950"><div class="lv-cc-top">🔋 Current</div><div class="lv-cc-row">1 A = 1,000 mA</div><div class="lv-cc-row">1 A = 1,000,000 μA</div></div>
+          <div class="lv-conv-card" style="border-color:#d29922"><div class="lv-cc-top">💡 Power</div><div class="lv-cc-row">1 kW = 1,000 W</div><div class="lv-cc-row">1 HP = 746 W</div></div>
+          <div class="lv-conv-card" style="border-color:#bc8cff"><div class="lv-cc-top">⏱ Energy</div><div class="lv-cc-row">1 kWh = 1,000 Wh</div><div class="lv-cc-row">1 kVA ≈ 0.8 kW (PF=0.8)</div></div>
+        </div>
+      </div>`,
+      sources: ['electronics-tutorials.ws', 'allaboutcircuits.com', 'electronics-notes.com']
+    },
+    {
+      id: 'ohmslaw', num: '01b', title: "Ohm's Law & Power Triangle",
+      cat: 'basics', tag: 'Basics',
+      desc: "Ohm's Law defines the relationship between voltage, current, and resistance. The power equations extend this to energy calculations.",
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title">Ohm's Law Triangle</div>
+            <svg viewBox="0 0 200 160" style="width:100%;max-width:200px;display:block;margin:8px auto;">
+              <polygon points="100,10 10,150 190,150" fill="#1f6feb22" stroke="#58a6ff" stroke-width="2"/>
+              <line x1="100" y1="10" x2="100" y2="150" stroke="#8b949e" stroke-width="1" stroke-dasharray="4"/>
+              <text x="100" y="75" text-anchor="middle" fill="#58a6ff" font-size="22" font-family="monospace" font-weight="bold">V</text>
+              <text x="58" y="140" text-anchor="middle" fill="#3fb950" font-size="18" font-family="monospace" font-weight="bold">I</text>
+              <text x="142" y="140" text-anchor="middle" fill="#d29922" font-size="18" font-family="monospace" font-weight="bold">R</text>
+              <text x="100" y="170" text-anchor="middle" fill="#8b949e" font-size="11" font-family="monospace">Cover what you need</text>
+            </svg>
+            <div class="lv-formula-list">
+              <div class="lv-formula"><span class="lv-f-v">V</span> = <span class="lv-f-i">I</span> × <span class="lv-f-r">R</span></div>
+              <div class="lv-formula"><span class="lv-f-i">I</span> = <span class="lv-f-v">V</span> / <span class="lv-f-r">R</span></div>
+              <div class="lv-formula"><span class="lv-f-r">R</span> = <span class="lv-f-v">V</span> / <span class="lv-f-i">I</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="lv-title">Power Formulas</div>
+            <div class="lv-formula-list" style="margin-top:8px">
+              <div class="lv-formula">P = <span class="lv-f-v">V</span> × <span class="lv-f-i">I</span></div>
+              <div class="lv-formula">P = <span class="lv-f-i">I</span>² × <span class="lv-f-r">R</span></div>
+              <div class="lv-formula">P = <span class="lv-f-v">V</span>² / <span class="lv-f-r">R</span></div>
+            </div>
+            <div class="lv-title" style="margin-top:16px">KVL & KCL</div>
+            <div class="lv-kvl-box">
+              <div class="lv-law"><span class="lv-law-name">KVL</span> Sum of voltages in a closed loop = 0<br><span style="color:#8b949e;font-size:11px">V₁ + V₂ + V₃ = V_source</span></div>
+              <div class="lv-law"><span class="lv-law-name">KCL</span> Sum of currents at a node = 0<br><span style="color:#8b949e;font-size:11px">I_in = I_out₁ + I_out₂</span></div>
+            </div>
+          </div>
+        </div>
+      </div>`,
+      sources: ['allaboutcircuits.com/video-tutorials', 'wikipedia.org/wiki/Kirchhoffs_circuit_laws', 'britannica.com']
+    },
+    {
+      id: 'transistors', num: '02', title: 'Transistors — BJT & MOSFET Explained',
+      cat: 'basics', tag: 'Basics',
+      desc: 'Transistors are electronic switches and amplifiers. BJTs are current-controlled; MOSFETs are voltage-controlled.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title">NPN BJT (current-controlled)</div>
+            <svg viewBox="0 0 180 160" style="width:100%;max-width:180px;display:block;margin:0 auto;">
+              <!-- Base line -->
+              <line x1="30" y1="80" x2="80" y2="80" stroke="#d29922" stroke-width="2"/>
+              <!-- Vertical bar -->
+              <line x1="80" y1="40" x2="80" y2="120" stroke="#58a6ff" stroke-width="3"/>
+              <!-- Collector line with arrow -->
+              <line x1="80" y1="50" x2="140" y2="20" stroke="#3fb950" stroke-width="2"/>
+              <!-- Emitter line with arrow -->
+              <line x1="80" y1="110" x2="140" y2="140" stroke="#f85149" stroke-width="2"/>
+              <!-- Arrow on emitter (pointing out = NPN) -->
+              <polygon points="130,136 140,140 134,130" fill="#f85149"/>
+              <!-- Labels -->
+              <text x="20" y="84" fill="#d29922" font-size="12" font-family="monospace" font-weight="bold">B</text>
+              <text x="145" y="18" fill="#3fb950" font-size="12" font-family="monospace" font-weight="bold">C</text>
+              <text x="145" y="148" fill="#f85149" font-size="12" font-family="monospace" font-weight="bold">E</text>
+              <text x="90" y="80" fill="#8b949e" font-size="9" font-family="monospace">NPN</text>
+              <!-- small current indicators -->
+              <text x="40" y="74" fill="#d29922" font-size="9" font-family="monospace">IB (small)</text>
+              <text x="88" y="30" fill="#3fb950" font-size="9" font-family="monospace">IC (large)</text>
+            </svg>
+            <div class="lv-chip-row">
+              <div class="lv-chip" style="border-color:#d29922">Base: control input<br><span style="font-size:9px">0.7V to turn on</span></div>
+              <div class="lv-chip" style="border-color:#3fb950">Collector: output side</div>
+              <div class="lv-chip" style="border-color:#f85149">Emitter: arrow out (NPN)</div>
+            </div>
+          </div>
+          <div>
+            <div class="lv-title">N-Channel MOSFET (voltage-controlled)</div>
+            <svg viewBox="0 0 180 160" style="width:100%;max-width:180px;display:block;margin:0 auto;">
+              <!-- Gate line -->
+              <line x1="30" y1="80" x2="65" y2="80" stroke="#d29922" stroke-width="2"/>
+              <!-- Gate plate -->
+              <line x1="65" y1="50" x2="65" y2="110" stroke="#d29922" stroke-width="3"/>
+              <!-- Insulation gap -->
+              <line x1="72" y1="50" x2="72" y2="110" stroke="#58a6ff" stroke-width="2"/>
+              <!-- Channel -->
+              <line x1="72" y1="55" x2="72" y2="105" stroke="#58a6ff" stroke-width="1" stroke-dasharray="3"/>
+              <!-- Drain -->
+              <line x1="72" y1="55" x2="140" y2="20" stroke="#3fb950" stroke-width="2"/>
+              <!-- Source with arrow -->
+              <line x1="72" y1="105" x2="140" y2="140" stroke="#f85149" stroke-width="2"/>
+              <polygon points="130,136 140,140 134,130" fill="#f85149"/>
+              <!-- Labels -->
+              <text x="20" y="84" fill="#d29922" font-size="12" font-family="monospace" font-weight="bold">G</text>
+              <text x="145" y="18" fill="#3fb950" font-size="12" font-family="monospace" font-weight="bold">D</text>
+              <text x="145" y="148" fill="#f85149" font-size="12" font-family="monospace" font-weight="bold">S</text>
+              <text x="78" y="84" fill="#8b949e" font-size="9" font-family="monospace">NMOS</text>
+            </svg>
+            <div class="lv-chip-row">
+              <div class="lv-chip" style="border-color:#d29922">Gate: voltage input<br><span style="font-size:9px">No input current!</span></div>
+              <div class="lv-chip" style="border-color:#3fb950">Drain: output side</div>
+              <div class="lv-chip" style="border-color:#f85149">Source: reference</div>
+            </div>
+          </div>
+        </div>
+        <div class="lv-compare-table" style="margin-top:14px">
+          <div class="lv-ct-row lv-ct-head"><div>Property</div><div>BJT (NPN)</div><div>MOSFET (N-ch)</div></div>
+          <div class="lv-ct-row"><div>Controlled by</div><div>Base current</div><div>Gate voltage</div></div>
+          <div class="lv-ct-row"><div>Input current</div><div>~mA needed</div><div>Near zero (insulated)</div></div>
+          <div class="lv-ct-row"><div>Turn-on threshold</div><div>VBE ≈ 0.7V</div><div>VGS typically 2-10V</div></div>
+          <div class="lv-ct-row"><div>Best for</div><div>Amplifiers, audio</div><div>Switching, digital</div></div>
+          <div class="lv-ct-row"><div>Current gain</div><div>hFE = IC / IB</div><div>gm = ΔID / ΔVGS</div></div>
+        </div>
+      </div>`,
+      tip: 'NPN mnemonic: "Not Pointing iN" — the emitter arrow points OUT. PNP arrow points IN. For MOSFET, the gate is insulated — no current flows in, only voltage controls it.',
+      sources: ['build-electronic-circuits.com', 'sparkfun.com/tutorials/transistors', 'toshiba.semicon-storage.com', 'electronics-tutorials.ws']
+    },
+    {
+      id: 'formulas', num: '03', title: 'Electrical Formulas — 20 Fundamentals',
+      cat: 'basics', tag: 'Basics',
+      desc: '20 fundamental electrical formulas for circuit analysis.',
+      table: {
+        headers: ['Formula', 'Description'],
+        rows: [
+          ['V = I × R', "Ohm's Law — voltage, current, resistance"],
+          ['P = V × I', 'Power = voltage × current'],
+          ['P = I² × R', 'Power from current & resistance'],
+          ['P = V² / R', 'Power from voltage & resistance'],
+          ['E = P × t', 'Energy = power × time'],
+          ['Q = I × t', 'Charge = current × time'],
+          ['Z = √(R² + (XL−XC)²)', 'Impedance — combines R and reactance'],
+          ['XL = 2πfL', 'Inductive reactance (Ω)'],
+          ['XC = 1 / (2πfC)', 'Capacitive reactance (Ω)'],
+          ['f = 1 / T', 'Frequency = 1 / period'],
+          ['f₀ = 1 / (2π√LC)', 'Resonant frequency of LC circuit'],
+          ['VRMS = Vpeak / √2', 'RMS voltage from peak (AC)'],
+          ['IRMS = Ipeak / √2', 'RMS current from peak (AC)'],
+          ['PF = cos(φ) = R / Z', 'Power factor — ratio real/apparent power']
+        ]
+      },
+      sources: ['allaboutcircuits.com', 'electronics-tutorials.ws']
+    },
+    {
+      id: 'circuits', num: '04', title: 'Circuit Theory — Series vs Parallel',
+      cat: 'basics', tag: 'Basics',
+      desc: 'Series circuits share current. Parallel circuits share voltage. Understanding this is the foundation of all circuit analysis.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title">Series Circuit</div>
+            <svg viewBox="0 0 200 120" style="width:100%;max-width:200px;display:block;margin:0 auto;">
+              <!-- Battery -->
+              <line x1="20" y1="20" x2="20" y2="100" stroke="#3fb950" stroke-width="2"/>
+              <line x1="12" y1="40" x2="28" y2="40" stroke="#3fb950" stroke-width="3"/>
+              <line x1="15" y1="55" x2="25" y2="55" stroke="#3fb950" stroke-width="1"/>
+              <text x="6" y="35" fill="#3fb950" font-size="9" font-family="monospace">+</text>
+              <text x="6" y="60" fill="#3fb950" font-size="9" font-family="monospace">−</text>
+              <!-- Top wire -->
+              <line x1="20" y1="20" x2="180" y2="20" stroke="#58a6ff" stroke-width="2"/>
+              <!-- R1 -->
+              <rect x="55" y="10" width="35" height="20" rx="3" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+              <text x="72" y="24" text-anchor="middle" fill="#79c0ff" font-size="10" font-family="monospace">R1</text>
+              <!-- R2 -->
+              <rect x="110" y="10" width="35" height="20" rx="3" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+              <text x="127" y="24" text-anchor="middle" fill="#79c0ff" font-size="10" font-family="monospace">R2</text>
+              <!-- Bottom wire -->
+              <line x1="20" y1="100" x2="180" y2="100" stroke="#58a6ff" stroke-width="2"/>
+              <line x1="180" y1="20" x2="180" y2="100" stroke="#58a6ff" stroke-width="2"/>
+              <!-- Current arrow -->
+              <text x="35" y="115" fill="#d29922" font-size="9" font-family="monospace">→ same I everywhere</text>
+            </svg>
+            <div class="lv-info-box">Rtotal = R1 + R2 + ...<br>Same current through all<br>Vtotal = V1 + V2 + ...</div>
+          </div>
+          <div>
+            <div class="lv-title">Parallel Circuit</div>
+            <svg viewBox="0 0 200 120" style="width:100%;max-width:200px;display:block;margin:0 auto;">
+              <!-- Battery -->
+              <line x1="20" y1="20" x2="20" y2="100" stroke="#3fb950" stroke-width="2"/>
+              <line x1="12" y1="40" x2="28" y2="40" stroke="#3fb950" stroke-width="3"/>
+              <line x1="15" y1="55" x2="25" y2="55" stroke="#3fb950" stroke-width="1"/>
+              <!-- Top wire -->
+              <line x1="20" y1="20" x2="180" y2="20" stroke="#58a6ff" stroke-width="2"/>
+              <!-- Bottom wire -->
+              <line x1="20" y1="100" x2="180" y2="100" stroke="#58a6ff" stroke-width="2"/>
+              <!-- R1 branch -->
+              <line x1="80" y1="20" x2="80" y2="35" stroke="#58a6ff" stroke-width="2"/>
+              <rect x="62" y="35" width="35" height="20" rx="3" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+              <text x="80" y="49" text-anchor="middle" fill="#79c0ff" font-size="10" font-family="monospace">R1</text>
+              <line x1="80" y1="55" x2="80" y2="100" stroke="#58a6ff" stroke-width="2"/>
+              <!-- R2 branch -->
+              <line x1="140" y1="20" x2="140" y2="35" stroke="#58a6ff" stroke-width="2"/>
+              <rect x="122" y="35" width="35" height="20" rx="3" fill="#1f3a5f" stroke="#58a6ff" stroke-width="1.5"/>
+              <text x="140" y="49" text-anchor="middle" fill="#79c0ff" font-size="10" font-family="monospace">R2</text>
+              <line x1="140" y1="55" x2="140" y2="100" stroke="#58a6ff" stroke-width="2"/>
+              <text x="30" y="115" fill="#d29922" font-size="9" font-family="monospace">same V, different I</text>
+            </svg>
+            <div class="lv-info-box">1/Rtotal = 1/R1 + 1/R2<br>Same voltage across all<br>Itotal = I1 + I2 + ...</div>
+          </div>
+        </div>
+      </div>`,
+      tip: 'Series = one path for current. Parallel = multiple paths. Series has higher total resistance; parallel has lower total resistance than any single branch.',
+      sources: ['allaboutcircuits.com', 'electronics-tutorials.ws/dccircuits']
+    },
+    {
+      id: 'cpu', num: '05', title: 'How a CPU Works — Fetch-Decode-Execute',
+      cat: 'hardware', tag: 'Hardware',
+      desc: 'The CPU processes all instructions through a fetch-decode-execute cycle. Every operation from running apps to simple arithmetic passes through this pipeline.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-title">CPU Architecture</div>
+        <div class="lv-cpu-grid">
+          <div class="lv-cpu-block" style="border-color:#58a6ff">
+            <div class="lv-cpu-title">RAM</div>
+            <div class="lv-cpu-desc">Instructions + data stored here</div>
+          </div>
+          <div class="lv-cpu-arrow">→</div>
+          <div class="lv-cpu-main">
+            <div class="lv-cpu-title" style="color:#d29922;margin-bottom:8px">CPU</div>
+            <div class="lv-cpu-inner">
+              <div class="lv-cpu-block" style="border-color:#d29922">
+                <div class="lv-cpu-title">Fetch Unit</div>
+                <div class="lv-cpu-desc">Gets next instruction from RAM</div>
+              </div>
+              <div class="lv-cpu-inner-arrow">↓</div>
+              <div class="lv-cpu-block" style="border-color:#bc8cff">
+                <div class="lv-cpu-title">Control Unit</div>
+                <div class="lv-cpu-desc">Decodes to micro-ops</div>
+              </div>
+              <div class="lv-cpu-inner-arrow">↓</div>
+              <div class="lv-cpu-block" style="border-color:#3fb950">
+                <div class="lv-cpu-title">ALU</div>
+                <div class="lv-cpu-desc">Executes arithmetic + logic</div>
+              </div>
+              <div class="lv-cpu-inner-arrow">↓</div>
+              <div class="lv-cpu-block" style="border-color:#ffa657">
+                <div class="lv-cpu-title">Registers + Cache</div>
+                <div class="lv-cpu-desc">Ultra-fast temp storage</div>
+              </div>
+            </div>
+          </div>
+          <div class="lv-cpu-arrow">→</div>
+          <div class="lv-cpu-block" style="border-color:#f85149">
+            <div class="lv-cpu-title">Output</div>
+            <div class="lv-cpu-desc">Result to RAM / I/O</div>
+          </div>
+        </div>
+        <div class="lv-title" style="margin-top:16px">Clock Speed vs IPC</div>
+        <div class="lv-compare-table">
+          <div class="lv-ct-row lv-ct-head"><div>Metric</div><div>What it means</div><div>Analogy</div></div>
+          <div class="lv-ct-row"><div>Clock speed (GHz)</div><div>Cycles per second</div><div>How fast you scoop water</div></div>
+          <div class="lv-ct-row"><div>IPC</div><div>Work done per cycle</div><div>Size of the cup</div></div>
+          <div class="lv-ct-row"><div>AMD Zen4→Zen5</div><div>+16% IPC, 65W vs 105W</div><div>Bigger cup, same speed</div></div>
+        </div>
+      </div>`,
+      sources: ['amd.com', 'anandtech.com', 'computerhistory.org']
+    },
+    {
+      id: 'mcucomp', num: '06', title: 'STM32 vs ESP32 vs Raspberry Pi',
+      cat: 'hardware', tag: 'Hardware',
+      desc: 'Three very different platforms. Choosing wrong means rewriting everything. Match the platform to the job.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-3col">
+          <div class="lv-platform" style="border-color:#3fb950">
+            <div class="lv-platform-name" style="color:#3fb950">ESP32</div>
+            <div class="lv-platform-icon">📡</div>
+            <div class="lv-platform-spec">Dual-core 240 MHz</div>
+            <div class="lv-platform-spec">520 KB RAM</div>
+            <div class="lv-platform-spec">WiFi + BT built-in</div>
+            <div class="lv-platform-spec">FreeRTOS / bare metal</div>
+            <div class="lv-platform-tag" style="background:#14532d;color:#86efac">IoT · Wireless · Prototyping</div>
+          </div>
+          <div class="lv-platform" style="border-color:#58a6ff">
+            <div class="lv-platform-name" style="color:#58a6ff">STM32</div>
+            <div class="lv-platform-icon">⚙️</div>
+            <div class="lv-platform-spec">Cortex-M7 480 MHz</div>
+            <div class="lv-platform-spec">Up to 1 MB RAM</div>
+            <div class="lv-platform-spec">Bare metal + HAL</div>
+            <div class="lv-platform-spec">Microsecond real-time</div>
+            <div class="lv-platform-tag" style="background:#0d2a6e;color:#79c0ff">Drones · Medical · PLCs</div>
+          </div>
+          <div class="lv-platform" style="border-color:#bc8cff">
+            <div class="lv-platform-name" style="color:#bc8cff">Raspberry Pi 4</div>
+            <div class="lv-platform-icon">🖥️</div>
+            <div class="lv-platform-spec">Quad-core A72 1.8 GHz</div>
+            <div class="lv-platform-spec">Up to 8 GB RAM</div>
+            <div class="lv-platform-spec">Full Linux OS</div>
+            <div class="lv-platform-spec">WiFi + BT built-in</div>
+            <div class="lv-platform-tag" style="background:#2d1b5a;color:#d2a8ff">AI · Camera · Web server</div>
+          </div>
+        </div>
+        <div class="lv-tip-row" style="margin-top:12px">Pi 4 has <strong>15,000×</strong> more RAM than ESP32. STM32 runs in drones, ventilators, and industrial PLCs — not just dev boards.</div>
+      </div>`,
+      sources: ['espressif.com', 'st.com/stm32', 'raspberrypi.com']
+    },
+    {
+      id: 'protocols', num: '07', title: 'Network Protocols — DHCP to HTTPS',
+      cat: 'comms', tag: 'Comms',
+      desc: 'The full protocol stack from joining a WiFi network to loading a secure webpage.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-title">Protocol Stack — Joining a network to HTTPS</div>
+        <div class="lv-stack">
+          <div class="lv-stack-item" style="background:#1a3a5c;border-color:#58a6ff"><span class="lv-si-proto">HTTPS</span><span class="lv-si-desc">HTTP + TLS encryption — intercepted data = unreadable scramble</span></div>
+          <div class="lv-stack-arrow">↑ secure</div>
+          <div class="lv-stack-item" style="background:#1a3a5c;border-color:#58a6ff88"><span class="lv-si-proto">HTTP</span><span class="lv-si-desc">Request/response — browser asks, server sends HTML. Plain text!</span></div>
+          <div class="lv-stack-arrow">↑ resolve</div>
+          <div class="lv-stack-item" style="background:#1a2a4c;border-color:#4c8abf"><span class="lv-si-proto">DNS</span><span class="lv-si-desc">Translates google.com → 142.250.x.x (internet's phone book)</span></div>
+          <div class="lv-stack-arrow">↑ transport</div>
+          <div class="lv-stack-item" style="background:#163a20;border-color:#3fb950"><span class="lv-si-proto">TCP</span><span class="lv-si-desc">Reliable: handshake, numbered packets, re-sends lost ones</span></div>
+          <div class="lv-stack-item" style="background:#2a2a16;border-color:#d29922"><span class="lv-si-proto">UDP</span><span class="lv-si-desc">Fast, no error correction — streaming, gaming, voice calls</span></div>
+          <div class="lv-stack-arrow">↑ addressing</div>
+          <div class="lv-stack-item" style="background:#1a2a10;border-color:#3fb95088"><span class="lv-si-proto">IP</span><span class="lv-si-desc">Every device needs an IP — like a postal address</span></div>
+          <div class="lv-stack-item" style="background:#1a2a10;border-color:#3fb95055"><span class="lv-si-proto">ARP</span><span class="lv-si-desc">Bridges IP address → MAC (hardware) address on local network</span></div>
+          <div class="lv-stack-arrow">↑ join network</div>
+          <div class="lv-stack-item" style="background:#2a1a10;border-color:#ffa657"><span class="lv-si-proto">DHCP</span><span class="lv-si-desc">Auto-assigns your IP when you join — no manual config needed</span></div>
+        </div>
+      </div>`,
+      sources: ['cloudflare.com/learning/network-layer', 'wikipedia.org/wiki/OSI_model', 'rfc-editor.org']
+    },
+    {
+      id: 'diffpair', num: '08', title: 'Differential Pairs & Signal Integrity',
+      cat: 'pcb', tag: 'PCB',
+      desc: 'High-speed signals are vulnerable to EMI noise. Differential pairs carry the same signal inverted — noise affects both wires equally and cancels out.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title" style="color:#f85149">❌ Single-ended (vulnerable)</div>
+            <svg viewBox="0 0 200 80" style="width:100%;max-width:200px;display:block;margin:8px auto;">
+              <line x1="10" y1="40" x2="190" y2="40" stroke="#58a6ff" stroke-width="2"/>
+              <text x="100" y="30" text-anchor="middle" fill="#58a6ff" font-size="10" font-family="monospace">Signal = 3.3V</text>
+              <text x="100" y="60" text-anchor="middle" fill="#f85149" font-size="10" font-family="monospace">+ 1.2V noise = 4.5V → ERROR</text>
+              <!-- noise squiggle -->
+              <path d="M70,40 Q75,25 80,40 Q85,55 90,40 Q95,25 100,40" stroke="#f85149" stroke-width="1.5" fill="none" stroke-dasharray="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="lv-title" style="color:#3fb950">✓ Differential pair (USB D+/D−)</div>
+            <svg viewBox="0 0 200 90" style="width:100%;max-width:200px;display:block;margin:8px auto;">
+              <line x1="10" y1="25" x2="190" y2="25" stroke="#3fb950" stroke-width="2"/>
+              <text x="100" y="18" text-anchor="middle" fill="#3fb950" font-size="9" font-family="monospace">D+ = 3.3V + 1.2V noise = 4.5V</text>
+              <line x1="10" y1="60" x2="190" y2="60" stroke="#58a6ff" stroke-width="2"/>
+              <text x="100" y="75" text-anchor="middle" fill="#58a6ff" font-size="9" font-family="monospace">D− = 0V + 1.2V noise = 1.2V</text>
+              <text x="100" y="88" text-anchor="middle" fill="#ffa657" font-size="9" font-family="monospace">D+ − D− = 3.3V ✓ (noise cancels!)</text>
+            </svg>
+          </div>
+        </div>
+        <div class="lv-compare-table" style="margin-top:12px">
+          <div class="lv-ct-row lv-ct-head"><div>Interface</div><div>Uses differential pairs</div><div>Speed</div></div>
+          <div class="lv-ct-row"><div>USB</div><div>D+ and D−</div><div>Up to 40 Gbps (USB4)</div></div>
+          <div class="lv-ct-row"><div>Ethernet</div><div>Twisted pairs</div><div>Up to 100 Gbps</div></div>
+          <div class="lv-ct-row"><div>HDMI</div><div>3 TMDS pairs</div><div>Up to 48 Gbps</div></div>
+          <div class="lv-ct-row"><div>RS-485</div><div>A and B lines</div><div>Up to 10 Mbps</div></div>
+          <div class="lv-ct-row"><div>CAN bus</div><div>CAN-H and CAN-L</div><div>Up to 5 Mbps</div></div>
+        </div>
+        <div class="lv-tip-inner">PCB rule: differential pair traces must be equal length and routed close together. Use the differential pair tool in KiCad.</div>
+      </div>`,
+      sources: ['ti.com/lit/an/slva953', 'kicad.org/docs', 'usb.org/sites/default/files/USB3_1_r1.0.pdf']
+    },
+    {
+      id: 'caps', num: '09', title: 'Capacitors — Multiple vs One',
+      cat: 'pcb', tag: 'PCB',
+      desc: '5 engineering reasons to use multiple small capacitors in parallel instead of one large one.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title" style="color:#f85149">1× 100µF — Single cap</div>
+            <svg viewBox="0 0 120 100" style="width:100%;max-width:120px;display:block;margin:4px auto;">
+              <line x1="60" y1="10" x2="60" y2="40" stroke="#8b949e" stroke-width="2"/>
+              <line x1="20" y1="40" x2="100" y2="40" stroke="#58a6ff" stroke-width="3"/>
+              <line x1="20" y1="55" x2="100" y2="55" stroke="#58a6ff" stroke-width="3"/>
+              <line x1="60" y1="55" x2="60" y2="90" stroke="#8b949e" stroke-width="2"/>
+              <text x="60" y="103" text-anchor="middle" fill="#8b949e" font-size="9" font-family="monospace">100µF</text>
+              <text x="108" y="50" fill="#f85149" font-size="9" font-family="monospace">ESR</text>
+            </svg>
+            <div class="lv-info-box" style="border-color:#f85149">Single point of failure<br>Higher ESR<br>Taller profile</div>
+          </div>
+          <div>
+            <div class="lv-title" style="color:#3fb950">10× 10µF — Multiple caps</div>
+            <svg viewBox="0 0 200 100" style="width:100%;max-width:200px;display:block;margin:4px auto;">
+              <line x1="10" y1="20" x2="190" y2="20" stroke="#8b949e" stroke-width="2"/>
+              <line x1="10" y1="80" x2="190" y2="80" stroke="#8b949e" stroke-width="2"/>
+              ${Array.from({length:5}, (_,i) => `
+              <line x1="${25+i*35}" y1="20" x2="${25+i*35}" y2="38" stroke="#58a6ff" stroke-width="1.5"/>
+              <line x1="${14+i*35}" y1="38" x2="${36+i*35}" y2="38" stroke="#3fb950" stroke-width="2"/>
+              <line x1="${14+i*35}" y1="46" x2="${36+i*35}" y2="46" stroke="#3fb950" stroke-width="2"/>
+              <line x1="${25+i*35}" y1="46" x2="${25+i*35}" y2="80" stroke="#58a6ff" stroke-width="1.5"/>
+              `).join('')}
+            </svg>
+            <div class="lv-info-box" style="border-color:#3fb950">Redundancy built-in<br>ESR ÷10 = much lower<br>Lower profile, shared heat</div>
+          </div>
+        </div>
+        <div class="lv-benefit-list" style="margin-top:12px">
+          <div class="lv-benefit"><span class="lv-b-num">1</span><div><strong>Redundancy</strong> — one fails open, others keep filtering</div></div>
+          <div class="lv-benefit"><span class="lv-b-num">2</span><div><strong>Lower ESR</strong> — parallel caps divide resistance</div></div>
+          <div class="lv-benefit"><span class="lv-b-num">3</span><div><strong>BOM consolidation</strong> — one common value for all decoupling</div></div>
+          <div class="lv-benefit"><span class="lv-b-num">4</span><div><strong>Mechanical</strong> — smaller caps = lower PCB profile</div></div>
+          <div class="lv-benefit"><span class="lv-b-num">5</span><div><strong>Thermals & lifespan</strong> — heat distributed, each cap runs cooler</div></div>
+        </div>
+      </div>`,
+      sources: ['ti.com/lit/an/slta153', 'murata.com/en-us/articles', 'allaboutcircuits.com']
+    },
+    {
+      id: 'soldering', num: '10', title: 'Safe Soldering — Fume Extraction',
+      cat: 'practical', tag: 'Practical',
+      desc: 'Solder flux fumes contain harmful chemicals. A basic fan only moves the smoke toward you. A 3-stage extractor actually filters it.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-2col">
+          <div>
+            <div class="lv-title" style="color:#f85149">❌ Basic fan extractor</div>
+            <div class="lv-stage-box" style="border-color:#f85149">
+              <div class="lv-stage-row"><div class="lv-stage-circle" style="background:#7d2b2b">💨</div><div>Fan moves smoke<br><span style="color:#8b949e;font-size:11px">Disperses particles into room air</span></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="lv-title" style="color:#3fb950">✓ 3-Stage filtered extractor</div>
+            <div class="lv-stage-box" style="border-color:#3fb950">
+              <div class="lv-stage-row"><div class="lv-stage-circle" style="background:#92400e">①</div><div>Pre-filter<br><span style="color:#8b949e;font-size:11px">Captures large particles</span></div></div>
+              <div class="lv-stage-arrow">↓</div>
+              <div class="lv-stage-row"><div class="lv-stage-circle" style="background:#1a3a5c">②</div><div>HEPA filter<br><span style="color:#8b949e;font-size:11px">Captures fine particles (≥0.3µm)</span></div></div>
+              <div class="lv-stage-arrow">↓</div>
+              <div class="lv-stage-row"><div class="lv-stage-circle" style="background:#163a20">③</div><div>Activated carbon<br><span style="color:#8b949e;font-size:11px">Absorbs chemical fumes & VOCs</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="lv-tip-inner" style="margin-top:12px">Common harmful substances in solder flux: rosin (colophony), isocyanates, lead particles (leaded solder), acrylates. Long-term exposure causes asthma and lung damage.</div>
+      </div>`,
+      sources: ['oshwa.org/soldering-safety', 'hakko.com/en/products/fume-extraction', 'hse.gov.uk/pubns/eis35.pdf']
+    },
+    {
+      id: 'tempsensor', num: '11', title: 'Temperature Sensors — All Types',
+      cat: 'hardware', tag: 'Hardware',
+      desc: 'Temperature sensors come in 4 main types, each with different accuracy, range, and output. Choosing the right one matters.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-sensor-grid">
+          <div class="lv-sensor-card" style="border-color:#d29922">
+            <div class="lv-sensor-name">Thermistor (NTC/PTC)</div>
+            <div class="lv-sensor-type">Analog — resistance changes</div>
+            <div class="lv-sensor-detail">NTC: resistance ↓ as temp ↑<br>PTC: resistance ↑ as temp ↑<br>Range: −55°C to +150°C<br>Accurate but non-linear</div>
+            <div class="lv-sensor-use">Use: cheap analog measurements</div>
+          </div>
+          <div class="lv-sensor-card" style="border-color:#3fb950">
+            <div class="lv-sensor-name">DS18B20</div>
+            <div class="lv-sensor-type">Digital — 1-Wire protocol</div>
+            <div class="lv-sensor-detail">12-bit resolution (0.0625°C)<br>Range: −55°C to +125°C<br>Multiple sensors on one wire<br>Address-based (64-bit ROM)</div>
+            <div class="lv-sensor-use">Use: Arduino/ESP32 projects</div>
+          </div>
+          <div class="lv-sensor-card" style="border-color:#58a6ff">
+            <div class="lv-sensor-name">BME680 / BME280</div>
+            <div class="lv-sensor-type">Digital — I²C or SPI</div>
+            <div class="lv-sensor-detail">Temp + humidity + pressure<br>BME680 adds VOC gas index<br>±1°C accuracy<br>Used in: smart clock project</div>
+            <div class="lv-sensor-use">Use: IoT environmental sensing</div>
+          </div>
+          <div class="lv-sensor-card" style="border-color:#bc8cff">
+            <div class="lv-sensor-name">Thermocouple (K/J/T type)</div>
+            <div class="lv-sensor-type">Analog — voltage generation</div>
+            <div class="lv-sensor-detail">Two different metals → voltage<br>Range: up to +1260°C (K-type)<br>Needs cold junction compensation<br>MAX31855 for digital readout</div>
+            <div class="lv-sensor-use">Use: high-temperature (ovens, 3D printers)</div>
+          </div>
+        </div>
+      </div>`,
+      sources: ['maxim-ic.com/DS18B20', 'bosch-sensortec.com/products/environmental-sensors/bme680', 'omega.com/en-us/resources/thermocouple-types']
+    },
+    {
+      id: 'wifi', num: '12', title: 'WiFi Bands & Router Features',
+      cat: 'comms', tag: 'Comms',
+      desc: 'WiFi congestion in apartments is usually from neighbors, not your hardware. Understanding bands and features helps solve it.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-title">WiFi Frequency Bands</div>
+        <div class="lv-band-stack">
+          <div class="lv-band" style="background:#7d2b2b;width:100%">
+            <div class="lv-band-freq">2.4 GHz</div>
+            <div class="lv-band-info">Long range · Walls penetrated easily · Very congested (everyone uses it) · Max ~600 Mbps</div>
+          </div>
+          <div class="lv-band" style="background:#92400e;width:75%">
+            <div class="lv-band-freq">5 GHz</div>
+            <div class="lv-band-info">Medium range · Less wall penetration · Less congested · Up to 3.5 Gbps (WiFi 6)</div>
+          </div>
+          <div class="lv-band" style="background:#166534;width:50%">
+            <div class="lv-band-freq">6 GHz (WiFi 6E / 7)</div>
+            <div class="lv-band-info">Short range · Almost no congestion · Fewer devices · Up to 9.6 Gbps — best for apartments</div>
+          </div>
+        </div>
+        <div class="lv-title" style="margin-top:14px">Gaming Router Features That Matter</div>
+        <div class="lv-feature-list">
+          <div class="lv-feature"><span class="lv-feat-name">QoS</span>Prioritize bandwidth per device or game port — your PC gets it first</div>
+          <div class="lv-feature"><span class="lv-feat-name">Anti-buffer bloat</span>Prevents router queue filling up → adds latency. Use FQ-CoDel or CAKE</div>
+          <div class="lv-feature"><span class="lv-feat-name">Gigabit ports</span>Minimum 1 Gbps — slower ports bottleneck your connection</div>
+          <div class="lv-feature"><span class="lv-feat-name">WiFi 6E / 7</span>Unlocks 6 GHz band — biggest upgrade for apartment users</div>
+        </div>
+      </div>`,
+      sources: ['wi-fi.org/discover-wi-fi/wi-fi-certified-6', 'bleepingcomputer.com/networking', 'arstechnica.com/gadgets']
+    },
+    {
+      id: 'imgformats', num: '13', title: 'Image Formats — JPEG vs PNG vs Others',
+      cat: 'software', tag: 'Software',
+      desc: 'Wrong image format = quality loss, too-large files, or broken transparency. Each format has a specific purpose.',
+      visual: `<div class="lv-wrap">
+        <div class="lv-compare-table">
+          <div class="lv-ct-row lv-ct-head"><div>Format</div><div>Compression</div><div>Transparency</div><div>Best for</div></div>
+          <div class="lv-ct-row"><div style="color:#ffa657;font-weight:700">JPEG</div><div>Lossy — removes data on each save</div><div>❌ None</div><div>Photos, camera images</div></div>
+          <div class="lv-ct-row"><div style="color:#58a6ff;font-weight:700">PNG</div><div>Lossless — no quality loss ever</div><div>✅ Full alpha</div><div>Text, logos, UI, icons, screenshots</div></div>
+          <div class="lv-ct-row"><div style="color:#3fb950;font-weight:700">SVG</div><div>Vector — infinitely scalable</div><div>✅ Yes</div><div>Icons, diagrams, logos</div></div>
+          <div class="lv-ct-row"><div style="color:#bc8cff;font-weight:700">WebP</div><div>Lossy or lossless</div><div>✅ Yes</div><div>Web — replaces JPEG+PNG</div></div>
+          <div class="lv-ct-row"><div style="color:#d29922;font-weight:700">GIF</div><div>Lossless (limited palette)</div><div>✅ 1-bit only</div><div>Simple animations</div></div>
+        </div>
+        <div class="lv-tip-inner" style="margin-top:12px">
+          Rule: photos → JPEG. Text/logos/UI → PNG. Web images → WebP. Scalable graphics → SVG. Never re-save a JPEG as JPEG — each save degrades quality further.
+        </div>
+      </div>`,
+      sources: ['web.dev/images', 'mozilla.org/en-US/docs/Web/Media/Formats/Image_types', 'google.com/search/howsearchworks/how-search-works/organize-information']
+    }
+  ];
+
+  let learnActiveCat = 'all';
+  let learnSearch = '';
+  let learnInitialized = false;
+
+  function initLearn() {
+    if (learnInitialized) return;
+    learnInitialized = true;
+    renderLearn();
+  }
+
+  function renderLearn() {
+    const app = document.getElementById('learn-app');
+    if (!app) return;
+    const cats = [
+      { id:'all', label:'📚 All topics', count: LEARN_CARDS.length },
+      { id:'basics', label:'⚡ Basics', count: LEARN_CARDS.filter(c=>c.cat==='basics').length },
+      { id:'hardware', label:'🔧 Hardware', count: LEARN_CARDS.filter(c=>c.cat==='hardware').length },
+      { id:'pcb', label:'📐 PCB Design', count: LEARN_CARDS.filter(c=>c.cat==='pcb').length },
+      { id:'comms', label:'📡 Communications', count: LEARN_CARDS.filter(c=>c.cat==='comms').length },
+      { id:'software', label:'💻 Software', count: LEARN_CARDS.filter(c=>c.cat==='software').length },
+      { id:'practical', label:'🛠️ Practical', count: LEARN_CARDS.filter(c=>c.cat==='practical').length },
+    ];
+    app.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px;">
+        <h2 style="font-family:var(--mono);font-size:16px;">📖 Learn — TikTok Reference Guide</h2>
+        <input style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--text);font-family:var(--sans);font-size:12px;outline:none;width:220px;" placeholder="Search topics..." oninput="learnSearch=this.value;renderLearnCards()">
+      </div>
+      <div class="learn-grid">
+        <div class="learn-sidebar">
+          ${cats.map(c=>`<button class="learn-cat-btn ${learnActiveCat===c.id?'active':''}" onclick="setLearnCat('${c.id}')">${c.label} <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text3)">${c.count}</span></button>`).join('')}
+        </div>
+        <div class="learn-main" id="learn-cards"></div>
+      </div>`;
+    renderLearnCards();
+  }
+
+  function renderLearnCards() {
+    const el = document.getElementById('learn-cards');
+    if (!el) return;
+    let cards = [...LEARN_CARDS];
+    if (learnActiveCat !== 'all') cards = cards.filter(c => c.cat === learnActiveCat);
+    if (learnSearch.trim()) {
+      const q = learnSearch.toLowerCase();
+      cards = cards.filter(c => c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q));
+    }
+    if (!cards.length) { el.innerHTML = '<div class="empty-state">No topics found</div>'; return; }
+    el.innerHTML = cards.map(card => {
+      const tagClass = 'tag-' + card.cat;
+      const visualHtml = card.visual ? `<div class="learn-section">${card.visual}</div>` : '';
+      const sourcesHtml = card.sources && card.sources.length ? `<div class="lv-sources">${card.sources.map(s=>`<span class="lv-source">${s}</span>`).join('')}</div>` : '';
+      const tableHtml = card.table ? `
+        <div class="learn-section">
+          <table class="learn-table">
+            <thead><tr>${card.table.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${card.table.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
+        </div>` : '';
+      const flowHtml = card.flow ? `
+        <div class="learn-section">
+          <div class="learn-section-title">Working Flow</div>
+          <div class="learn-flow">${card.flow.map((s,i)=>`<span class="learn-flow-step">${i+1}. ${s}</span>${i<card.flow.length-1?'<span class="learn-flow-arrow">→</span>':''}`).join('')}</div>
+        </div>` : '';
+      const tipHtml = card.tip ? `<div class="learn-tip">${card.tip}</div>` : '';
+      return `<div class="learn-card" id="lcard-${card.id}">
+        <div class="learn-card-header" onclick="toggleLearnCard('${card.id}')">
+          <div class="learn-card-meta">
+            <span class="learn-card-num">${card.num}</span>
+            <span class="learn-card-tag ${tagClass}">${card.tag}</span>
+          </div>
+          <div class="learn-card-title">${card.title}</div>
+          <span class="learn-expand-arrow">▶</span>
+        </div>
+        <div class="learn-card-body">
+          <div class="learn-desc">${card.desc}</div>
+          ${visualHtml}
+          ${tableHtml}
+          ${flowHtml}
+          ${tipHtml}
+          ${sourcesHtml}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function setLearnCat(cat) { learnActiveCat = cat; renderLearn(); }
+  function toggleLearnCard(id) {
+    const card = document.getElementById('lcard-' + id);
+    if (card) card.classList.toggle('open');
+  }
+
+  /* ── PRE-MASTER STUDY TAB ── */
+  const STUDY_DATA = {
+    program: 'Pre-master Electrical Engineering',
+    university: 'TU/e — Eindhoven University of Technology',
+    year: '2026-2027',
+    type: 'HBO pre-master track',
+    totalCredits: 30,
+    courses: [
+      {
+        code: '5EPF0', name: 'Electromagnetics I', credits: 5, quarter: 1, timeslot: 'D',
+        color: '#0e4429', borderColor: '#22c55e',
+        category: 'Electromagnetics',
+        dept: 'Electrical Engineering -- Electromagnetics',
+        language: 'English',
+        level: 'Advanced',
+        desc: 'First introduction to electromagnetics. EM fields and applications all around us: microwaves, cell phone antennas, traffic radar, MR scanners in hospitals. Leads to Electromagnetics 2.',
+        topics: ['Electric fields (Coulomb, Gauss)', 'Magnetic fields (Ampere, Faraday)', 'Maxwell equations', 'Wave propagation', 'Antennas', 'EM applications'],
+        prereqs: 'Mathematics 1 and 2, Physics for EE or Physics for AT',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: 'End of Q1' }
+        ],
+        lecturers: ['EE -- Electromagnetics dept'],
+        materials: ['Instruction with notebook + Lecture notes'],
+        negative: 'Requires solid physics and math background -- both taken simultaneously in pre-master, so you start without full prerequisites. Abstract 3D field theory is challenging. Register before 9 August 2026.',
+        note: 'Timeslot D = We 5-8, Tu 9-10, Fr 1-4. Register yourself -- deadline 9 August 2026 23:59. Double-check registration as you may have been pre-registered.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5EPF0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '2WBB0', name: 'Calculus B for EE/AT', credits: 5, quarter: 1, timeslot: 'B',
+        color: '#1f6feb', borderColor: '#58a6ff',
+        category: 'Mathematics',
+        dept: 'Mathematics and Computer Science',
+        language: 'English',
+        level: 'Introductory',
+        desc: 'Technical science uses math as a language to describe phenomena and solve problems. Trigonometry for waves, differentiation for optimization, integral calculus for energy/power, differential equations for models.',
+        topics: ['Trigonometry', 'Differentiation', 'Integration', 'Taylor series', 'Differential equations', 'Formal proofs'],
+        prereqs: 'VWO-Wiskunde B (assumed)',
+        weekplan: ['W1: Functions & limits', 'W2-3: Differentiation', 'W4-5: Integration', 'W6: Taylor series', 'W7: Differential equations', 'W8: Exam prep'],
+        grading: [
+          { name: 'Midterm test', type: 'Interim', weight: 10, min: null, note: '60 minutes' },
+          { name: 'Online tests', type: 'Interim', weight: 10, min: null, note: 'Weekly homework' },
+          { name: 'Start test contribution', type: 'Interim', weight: 10, min: null, note: '' },
+          { name: 'Written examination', type: 'Final', weight: 70, min: 5.0, note: 'End of Q1' }
+        ],
+        lecturers: ['prof.dr. F.G.M.T. Cuypers (responsible)'],
+        materials: ['Adams & Essex, Calculus: A Complete Course, Pearson, 10th Ed. ISBN 9780135732588', 'Algebraic skills dict nr 2611'],
+        negative: 'Heavy on formal math proof style -- different from HBO applied math. No extra time allowed for students with eligibility during start test. Minimum 5.0 on final exam required.',
+        note: 'Timeslot A+B: Mo 1-4, We 9-10, Th 5-8 / Mo 5-8, Th 9-10, We 1-4. Auto-registered end of August 2026.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=2WBB0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '5EZA0', name: 'Math 1', credits: 5, quarter: 2, timeslot: 'B',
+        color: '#1f6feb', borderColor: '#58a6ff',
+        category: 'Mathematics',
+        dept: 'Mathematics and Computer Science',
+        language: 'English',
+        level: 'Intermediate',
+        desc: 'Linear algebra and complex analysis. Matrices, eigenvalues, Fourier transforms. Foundation for signals & systems.',
+        topics: ['Linear algebra', 'Matrices & determinants', 'Eigenvalues/vectors', 'Complex numbers', 'Fourier series', 'Fourier transform'],
+        prereqs: 'Calculus (2WBB0)',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: '' }
+        ],
+        lecturers: ['TU/e Mathematics dept'],
+        materials: ['TU/e lecture notes'],
+        negative: 'Pure theory -- single written exam, all-or-nothing. Abstract style takes getting used to.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5EZA0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '5ESF0', name: 'Signals and Systems', credits: 5, quarter: 2, timeslot: 'A',
+        color: '#6e40c9', borderColor: '#bc8cff',
+        category: 'Signals & Systems',
+        dept: 'Electrical Engineering',
+        language: 'English',
+        level: 'Intermediate',
+        desc: 'Introduction to signals and systems theory. Laplace/Fourier transforms, LTI systems, convolution, transfer functions. Core EE theory.',
+        topics: ['Signals & classification', 'LTI systems', 'Convolution', 'Laplace transform', 'Fourier transform', 'Transfer functions', 'Frequency response'],
+        prereqs: 'Calculus (2WBB0)',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: '' }
+        ],
+        lecturers: ['TU/e EE dept'],
+        materials: ['TU/e lecture notes and slides'],
+        negative: 'Abstract signal theory combined with heavy math. Running parallel with Math 1 in Q2 means two demanding theory courses simultaneously.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5ESF0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '5ZVA0', name: 'Premaster EM', credits: 5, quarter: 3, timeslot: 'A',
+        color: '#0e7490', borderColor: '#22d3ee',
+        category: 'Electromagnetics',
+        dept: 'Electrical Engineering',
+        language: 'English',
+        level: 'Advanced',
+        desc: 'Electromagnetics course specifically for pre-master students. EM field theory, Maxwell equations, wave propagation and applications.',
+        topics: ['Electric fields (Coulomb, Gauss)', 'Magnetic fields (Ampere, Faraday)', 'Maxwell equations', 'Wave propagation', 'Transmission lines', 'Antennas basics'],
+        prereqs: 'Math 1 (5EZA0), Calculus (2WBB0)',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: '' }
+        ],
+        lecturers: ['TU/e EE -- Electromagnetics dept'],
+        materials: ['TU/e lecture notes'],
+        negative: 'EM field theory is notoriously abstract -- visualizing 3D field distributions is challenging. Strong math background from Q1-Q2 is essential.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5ZVA0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '5ESH0', name: 'Control Systems', credits: 5, quarter: 4, timeslot: 'E',
+        color: '#b45309', borderColor: '#d29922',
+        category: 'Control Systems',
+        dept: 'Electrical Engineering',
+        language: 'English',
+        level: 'Advanced',
+        desc: 'Feedback control theory. Transfer functions, stability analysis, PID control, Bode/Nyquist plots. Essential for any automation or embedded systems engineering.',
+        topics: ['Feedback systems', 'Transfer functions', 'PID control', 'Bode plots', 'Nyquist criterion', 'Stability margins', 'Root locus', 'State-space basics'],
+        prereqs: 'Signals and Systems (5ESF0), Math 1 (5EZA0)',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: '' }
+        ],
+        lecturers: ['TU/e EE dept'],
+        materials: ['TU/e lecture notes'],
+        negative: 'Builds on Signals & Systems and Math 1 -- if those were shaky, this will be harder. Pure exam course with no partial credit from practicals.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5ESH0&collegejaar=2026&taal=en'
+      },
+      {
+        code: '5ESG0', name: 'Signal Processing', credits: 5, quarter: 4, timeslot: 'B',
+        color: '#7c3aed', borderColor: '#a78bfa',
+        category: 'Signal Processing',
+        dept: 'Electrical Engineering',
+        language: 'English',
+        level: 'Advanced',
+        desc: 'Digital signal processing. Sampling, quantization, DFT/FFT, FIR/IIR filters, spectral analysis. Replaces old DSP fundamentals course (5ESC0).',
+        topics: ['Sampling & aliasing', 'Quantization', 'DFT & FFT', 'FIR filters', 'IIR filters', 'Spectral analysis', 'Z-transform', 'Filter design'],
+        prereqs: 'Signals and Systems (5ESF0)',
+        grading: [
+          { name: 'Written examination', type: 'Final', weight: 100, min: 5.0, note: '' }
+        ],
+        lecturers: ['TU/e EE dept'],
+        materials: ['TU/e lecture notes'],
+        note: '* New course -- replaces 5ESC0 DSP Fundamentals (Signals II).',
+        negative: 'New course so limited historical exam material available. Running in Q4 alongside Control Systems means a demanding final quarter.',
+        link: 'https://tue.osiris-student.nl/#/onderwijscatalogus/extern/cursus/?cursuscode=5ESG0&collegejaar=2026&taal=en'
+      }
+    ],
+    choiceCourses: [
+      { code: '5XSA0', name: 'Introduction Medical Imaging', credits: 5, quarter: 1, timeslot: 'A' },
+      { code: '5XTA0', name: 'Telecommunications systems', credits: 5, quarter: 1, timeslot: 'B' },
+      { code: '5XSL0', name: 'Fundamentals of machine learning', credits: 5, quarter: 2, timeslot: 'A' },
+      { code: '5XPC0', name: 'Neurophysiology & neurostimulation', credits: 5, quarter: 2, timeslot: 'A' },
+      { code: '5EWD0', name: 'Electrical power systems for EE', credits: 5, quarter: 2, timeslot: 'C' },
+      { code: '5EPB0', name: 'Electromagnetics II', credits: 5, quarter: 2, timeslot: 'E' },
+      { code: '5XSD0', name: 'Medical Ultrasound', credits: 5, quarter: 3, timeslot: 'A' },
+      { code: '5XCC0', name: 'Biopotential & neural interface circuits', credits: 5, quarter: 3, timeslot: 'A' },
+      { code: '5XTC0', name: 'Components in Wireless Technologies', credits: 5, quarter: 3, timeslot: 'C' },
+      { code: '5XPB0', name: 'Nano Devices and Integration', credits: 5, quarter: 3, timeslot: 'C' },
+      { code: '5EPG0', name: 'Introduction Photonics', credits: 5, quarter: 3, timeslot: 'D' },
+      { code: '5ETD0', name: 'Communication 2 ★ new', credits: 5, quarter: 3, timeslot: 'D' },
+      { code: '5EZC0', name: 'Math 3', credits: 5, quarter: 3, timeslot: 'E' },
+      { code: '5XWG0', name: 'Power system computation & simulation', credits: 5, quarter: 4, timeslot: 'C' },
+      { code: '5XWA0', name: 'Power system analysis & optimization', credits: 5, quarter: 4, timeslot: 'E' },
+      { code: '5ESG0', name: 'Signal processing ★ new', credits: 5, quarter: 4, timeslot: 'B' },
+      { code: '5XIE0', name: 'Computational modeling', credits: 5, quarter: 4, timeslot: 'A' },
+    ]
+  };
+
+  const qColors = [
+    { bg: '#0d2a4e', header: '#1f6feb', label: 'Quarter 1' },
+    { bg: '#1a2a10', header: '#238636', label: 'Quarter 2' },
+    { bg: '#2a1a06', header: '#b45309', label: 'Quarter 3' },
+    { bg: '#1a0d30', header: '#6e40c9', label: 'Quarter 4' },
+  ];
+
+  let studyInitialized = false;
+  let studySelectedCourse = null;
+
+  function initStudy() {
+    if (studyInitialized) return;
+    studyInitialized = true;
+    renderStudy();
+    setTimeout(() => renderScheduleGrid(1), 50);
+  }
+
+  function renderStudy() {
+    const app = document.getElementById('study-app');
+    if (!app) return;
+
+    const totalQ = [0,0,0,0];
+    STUDY_DATA.courses.forEach(c => totalQ[c.quarter-1] += c.credits);
+    const maxQ = Math.max(...totalQ);
+
+    // qColors defined at module level
+
+    app.innerHTML = `
+      <div class="study-wrap">
+        <div class="study-header">
+          <div>
+            <div class="study-title">🎓 ${esc(STUDY_DATA.program)}</div>
+            <div class="study-subtitle">${esc(STUDY_DATA.university)} · ${esc(STUDY_DATA.year)}</div>
+          </div>
+          <div class="study-meta">
+            <span class="study-badge" style="color:#3fb950;border-color:#238636;background:rgba(63,185,80,0.1)">${STUDY_DATA.totalCredits} EC total</span>
+            <span class="study-badge" style="color:#58a6ff;border-color:#1f6feb;background:rgba(31,111,235,0.1)">${esc(STUDY_DATA.type)}</span>
+            <span class="study-badge" style="color:#d29922;border-color:#9e6a03;background:rgba(210,153,34,0.1)">4 quarters</span>
+          </div>
+        </div>
+
+        <!-- WORKLOAD BAR CHART -->
+        <div class="study-section">
+          <div class="study-section-title">📊 Workload per Quarter</div>
+          <div class="study-workload">
+            ${[1,2,3,4].map(q => {
+              const qc = STUDY_DATA.courses.filter(c=>c.quarter===q);
+              const ec = qc.reduce((s,c)=>s+c.credits,0);
+              const pct = Math.round((ec/maxQ)*100);
+              const col = qColors[q-1];
+              return `<div class="study-wl-col">
+                <div class="study-wl-credits">${ec} EC</div>
+                <div class="study-wl-bar-wrap" style="height:120px;">
+                  <div class="study-wl-bar" style="height:${pct}%;background:${col.header};min-height:8px;">
+                    <span style="font-family:var(--mono);font-size:9px;color:#fff">${qc.length} course${qc.length!==1?'s':''}</span>
+                  </div>
+                </div>
+                <div class="study-wl-label">${col.label}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- DETAIL PANEL (hidden until course clicked) -->
+        <div class="study-detail" id="study-detail"></div>
+
+        <!-- TIMELINE -->
+        <div class="study-section">
+          <div class="study-section-title">📅 Course Timeline <span style="color:var(--accent);font-size:10px;text-transform:none;letter-spacing:0;">— 👆 click any course card for full details</span></div>
+          <div class="study-timeline">
+            ${[1,2,3,4].map(q => {
+              const qc = STUDY_DATA.courses.filter(c=>c.quarter===q);
+              const col = qColors[q-1];
+              return `<div class="study-q" style="background:${col.bg}">
+                <div class="study-q-header" style="background:${col.header};color:#fff">${col.label}</div>
+                <div class="study-q-body">
+                  ${qc.length ? qc.map(c => `
+                    <div class="study-course-card" style="background:${c.color}33;border-color:${c.borderColor}" onclick="showStudyCourse('${c.code}')">
+                      <div class="study-cc-name">${esc(c.name)}</div>
+                      <div class="study-cc-code">${esc(c.code)}</div>
+                      <div class="study-cc-meta">
+                        <span class="study-cc-chip">${c.credits} EC</span>
+                        <span class="study-cc-chip">Slot ${esc(c.timeslot)}</span>
+                        <span class="study-cc-chip">${esc(c.category)}</span>
+                      </div>
+                      <div class="study-cc-click-hint">👆 click for details</div>
+                    </div>`).join('') : '<div class="study-empty-q">No mandatory courses</div>'}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- WEEKLY SCHEDULE -->
+        <div class="study-section">
+          <div class="study-section-title">📆 Weekly Schedule <span style="color:var(--text3);font-size:10px;text-transform:none;letter-spacing:0;font-weight:400">— based on TU/e timeslot grid · Hours = 45 min each</span></div>
+          <div id="study-schedule-wrap">
+            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              ${[1,2,3,4].map(q=>`<button onclick="setStudyQ(${q})" id="sq-btn-${q}" class="study-q-btn ${q===1?'active':''}" style="font-family:var(--mono);font-size:11px;padding:5px 14px;border-radius:6px;border:1px solid;cursor:pointer;transition:all 0.15s;background:${q===1?qColors[q-1].header:'var(--bg2)'};border-color:${qColors[q-1].header};color:${q===1?'#fff':'var(--text2)'}">Q${q}</button>`).join('')}
+            </div>
+            <div id="study-schedule-grid"></div>
+          </div>
+        </div>
+
+        <!-- TIMESLOT REFERENCE -->
+        <div class="study-section">
+          <div class="study-section-title">🕐 TU/e Timeslot Reference
+            <a href="https://educationguide.tue.nl/practical-info/time-slots" target="_blank" class="study-link" style="margin-left:10px;text-transform:none;letter-spacing:0;font-size:11px;font-weight:400;">↗ educationguide.tue.nl</a>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex-wrap:wrap;">
+            <!-- Bachelor College grid -->
+            <div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.06em;">Bachelor College — Lecture slots</div>
+              <div style="overflow-x:auto;">
+                <table style="border-collapse:collapse;font-family:var(--mono);font-size:11px;width:100%">
+                  <thead>
+                    <tr>
+                      <th style="padding:6px 10px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);text-align:left;white-space:nowrap;">Hours</th>
+                      ${['Mon','Tue','Wed','Thu','Fri'].map(d=>`<th style="padding:6px 10px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);text-align:center;">${d}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${[
+                      {label:'1+2',time:'8:45–10:30',  slots:['A','C','B','E','D']},
+                      {label:'3+4',time:'10:45–12:30', slots:['A','C','B','E','D']},
+                      {label:'5+6',time:'13:30–15:15', slots:['B','E','D','A','C']},
+                      {label:'7+8',time:'15:30–17:15', slots:['B','E','D','A','C']},
+                      {label:'9+10',time:'17:30–19:15',slots:['E','D','A','B','-']},
+                    ].map(row=>`<tr>
+                      <td style="padding:5px 10px;border:1px solid var(--border);color:var(--text2);white-space:nowrap;">${row.label}<br><span style="color:var(--text3);font-size:9px;">${row.time}</span></td>
+                      ${row.slots.map((s,i)=>{
+                        const slotColors={'A':'#1f6feb','B':'#1f6feb','C':'#238636','D':'#0e4429','E':'#6e40c9'};
+                        const color = s!=='-' ? slotColors[s]||'var(--bg3)' : 'var(--bg3)';
+                        return `<td style="padding:5px 10px;border:1px solid var(--border);text-align:center;background:${color}33;font-weight:700;color:${s!=='-'?'var(--text)':'var(--text3)'};">${s}</td>`;
+                      }).join('')}
+                    </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
+                ${Object.entries({'A':'#1f6feb','B':'#1f6feb','C':'#238636','D':'#0e4429','E':'#6e40c9'}).map(([s,c])=>`
+                  <span style="font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:4px;background:${c}33;border:1px solid ${c};color:var(--text2)">Slot ${s}</span>`).join('')}
+              </div>
+            </div>
+            <!-- Exam grid -->
+            <div>
+              <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.06em;">Exam weeks — Slot per day</div>
+              <div style="overflow-x:auto;">
+                <table style="border-collapse:collapse;font-family:var(--mono);font-size:11px;width:100%">
+                  <thead>
+                    <tr>
+                      <th style="padding:6px 10px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);text-align:left;">Session</th>
+                      ${['Mon','Tue','Wed','Thu','Fri'].map(d=>`<th style="padding:6px 10px;background:var(--bg3);color:var(--text3);border:1px solid var(--border);text-align:center;">${d}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td colspan="6" style="padding:5px 10px;border:1px solid var(--border);color:var(--text3);font-size:10px;background:var(--bg3);">Exam week 1</td></tr>
+                    ${[
+                      {label:'Morning 9:00–12:00',   slots:['A','E','B','D','C']},
+                      {label:'Afternoon 13:30–16:30', slots:['A','E','B','D','C']},
+                      {label:'Evening 18:00–21:00',   slots:['A','E','B','D','C']},
+                    ].map(row=>`<tr>
+                      <td style="padding:5px 10px;border:1px solid var(--border);color:var(--text2);font-size:10px;white-space:nowrap;">${row.label}</td>
+                      ${row.slots.map(s=>{
+                        const slotColors={'A':'#1f6feb','B':'#1f6feb','C':'#238636','D':'#0e4429','E':'#6e40c9'};
+                        return `<td style="padding:5px 10px;border:1px solid var(--border);text-align:center;background:${slotColors[s]}33;font-weight:700;color:var(--text);">${s}</td>`;
+                      }).join('')}
+                    </tr>`).join('')}
+                    <tr><td colspan="6" style="padding:5px 10px;border:1px solid var(--border);color:var(--text3);font-size:10px;background:var(--bg3);">Exam week 2</td></tr>
+                    ${[
+                      {label:'Morning 9:00–12:00',   slots:['A','E','C','D','B']},
+                      {label:'Afternoon 13:30–16:30', slots:['A','E','C','D','B']},
+                      {label:'Evening 18:00–21:00',   slots:['A','E','C','D','B']},
+                    ].map(row=>`<tr>
+                      <td style="padding:5px 10px;border:1px solid var(--border);color:var(--text2);font-size:10px;white-space:nowrap;">${row.label}</td>
+                      ${row.slots.map(s=>{
+                        const slotColors={'A':'#1f6feb','B':'#1f6feb','C':'#238636','D':'#0e4429','E':'#6e40c9'};
+                        return `<td style="padding:5px 10px;border:1px solid var(--border);text-align:center;background:${slotColors[s]}33;font-weight:700;color:var(--text);">${s}</td>`;
+                      }).join('')}
+                    </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:8px;font-size:11px;color:var(--text3);">Exams planned at end of each quarter in exam weeks.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHOICE COURSES -->
+        <div class="study-section">
+          <div class="study-section-title">🎯 Choice Courses (select 1 — 5 EC)</div>
+          <div class="study-choices-grid">
+            ${STUDY_DATA.choiceCourses.map(c => `
+              <div class="study-choice-card">
+                <div class="study-choice-name">${esc(c.name)}</div>
+                <div class="study-choice-meta">Q${c.quarter} · Slot ${esc(c.timeslot)} · ${c.credits} EC · ${esc(c.code)}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- NOTE -->
+        <div style="font-size:12px;color:var(--text3);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:1rem;">
+          ⚠️ HBO bachelor entry — 30 EC mandatory (6 courses × 5 EC) + 1 choice course = 35 EC total if you take a choice course. Verify current requirements at <a class="study-link" href="https://tue.nl/en/education/graduate-school/pre-master-programs/pre-master-electrical-engineering" target="_blank">tue.nl/premaster-ee</a>
+        </div>
+      </div>`;
+  }
+
+  function showStudyCourse(code) {
+    const c = STUDY_DATA.courses.find(x => x.code === code);
+    if (!c) return;
+    const panel = document.getElementById('study-detail');
+    panel.classList.add('visible');
+
+    // Grading breakdown
+    const gradingHtml = c.grading ? `
+      <div class="study-detail-item" style="grid-column:1/-1">
+        <div class="study-detail-label">Grading breakdown</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+          ${c.grading.map(g => `
+            <div style="display:flex;align-items:center;gap:10px;background:var(--bg3);border-radius:6px;padding:6px 10px;">
+              <div style="flex:1;font-size:12px;color:var(--text)">${esc(g.name)}</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">${esc(g.type)}</div>
+              <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:${g.weight>=50?'#f85149':'#d29922'};min-width:36px;text-align:right">${g.weight}%</div>
+              ${g.min ? `<div style="font-family:var(--mono);font-size:10px;color:#3fb950;background:rgba(63,185,80,0.1);padding:1px 6px;border-radius:3px;">min ${g.min}</div>` : ''}
+              ${g.note ? `<div style="font-size:10px;color:var(--text3);font-style:italic">${esc(g.note)}</div>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>` : '';
+
+    // Week plan
+    const weekHtml = c.weekplan ? `
+      <div class="study-detail-item" style="grid-column:1/-1">
+        <div class="study-detail-label">Week plan</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
+          ${c.weekplan.map(w => `<span style="font-size:11px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:3px 8px;color:var(--text2)">${esc(w)}</span>`).join('')}
+        </div>
+      </div>` : '';
+
+    // Practical
+    const practicalHtml = c.practical ? `
+      <div class="study-detail-item" style="grid-column:1/-1">
+        <div class="study-detail-label">🔬 Practical assignment</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;background:rgba(63,185,80,0.06);border:1px solid rgba(63,185,80,0.2);border-radius:6px;padding:10px 12px;margin-top:4px;">${esc(c.practical)}</div>
+      </div>` : '';
+
+    // Materials
+    const materialsHtml = c.materials ? `
+      <div class="study-detail-item">
+        <div class="study-detail-label">📚 Materials</div>
+        <div style="margin-top:4px;">${c.materials.map(m=>`<div style="font-size:11px;color:var(--text2);padding:3px 0;border-bottom:1px solid var(--border)">${esc(m)}</div>`).join('')}</div>
+      </div>` : '';
+
+    // Lecturers
+    const lecturersHtml = c.lecturers ? `
+      <div class="study-detail-item">
+        <div class="study-detail-label">👤 Lecturers</div>
+        <div style="margin-top:4px;">${c.lecturers.map(l=>`<div style="font-size:11px;color:var(--text2);padding:3px 0">${esc(l)}</div>`).join('')}</div>
+      </div>` : '';
+
+    panel.innerHTML = `
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div class="study-detail-title" style="color:${c.borderColor}">${esc(c.name)}</div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:3px;">
+            ${esc(c.code)} · ${c.credits} EC · Q${c.quarter} · Slot ${esc(c.timeslot)}
+            ${c.dept ? ` · ${esc(c.dept)}` : ''}
+            ${c.level ? ` · <span style="color:var(--orange)">${esc(c.level)}</span>` : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <a class="study-link" href="${esc(c.link)}" target="_blank" style="background:rgba(88,166,255,0.1);border:1px solid var(--accent);border-radius:6px;padding:5px 12px;font-size:11px;">📘 OSIRIS ↗</a>
+          <button onclick="document.getElementById('study-detail').classList.remove('visible')" style="background:none;border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--text2);cursor:pointer;font-family:var(--mono);font-size:11px;">✕</button>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.65;margin:12px 0;">${esc(c.desc)}</div>
+      <div class="study-detail-grid">
+        <div class="study-detail-item">
+          <div class="study-detail-label">Topics covered</div>
+          <div class="study-detail-value" style="margin-top:4px;">${c.topics.map(t=>`<span style="display:inline-block;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-family:var(--mono);font-size:10px;margin:2px 3px 2px 0;color:var(--text2)">${esc(t)}</span>`).join('')}</div>
+        </div>
+        ${c.prereqs ? `<div class="study-detail-item">
+          <div class="study-detail-label">Prerequisites</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px;">${esc(c.prereqs)}</div>
+        </div>` : ''}
+        ${gradingHtml}
+        ${weekHtml}
+        ${practicalHtml}
+        ${materialsHtml}
+        ${lecturersHtml}
+      </div>
+      ${c.negative ? `<div class="study-detail-neg" style="margin-top:12px">${esc(c.negative)}</div>` : ''}
+      ${c.note ? `<div style="margin-top:8px;font-size:11px;color:var(--text3);background:var(--bg3);border-radius:6px;padding:8px 12px;font-family:var(--mono);">ℹ️ ${esc(c.note)}</div>` : ''}`;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ── STUDY SCHEDULE ── */
+  // TU/e Bachelor College timeslot grid (from educationguide.tue.nl/practical-info/time-slots)
+  // Slot letter → {day, period}  (day: 0=Mon,1=Tue,2=Wed,3=Thu,4=Fri)
+  // Hours 1-4 = morning (8:45-12:30), hours 5-8 = afternoon (13:30-17:15), hours 9-10 = evening (17:30-19:15)
+  const TUE_SLOTS = {
+    // Morning slots (h1-4)
+    'A': [{day:0,h:'1-4'},{day:0,h:'1-4'}],  // Mon 1-4 morning
+    'B': [{day:2,h:'1-4'}],                    // Wed 1-4 morning
+    'C': [{day:1,h:'1-4'}],                    // Tue 1-4 morning
+    'D': [{day:4,h:'1-4'}],                    // Fri 1-4 morning
+    'E': [{day:3,h:'1-4'}],                    // Thu 1-4 morning
+    'C1': [{day:1,h:'1-4'}],                   // Tue morning (Graduate school)
+  };
+
+  // Full timeslot to day/time mapping
+  // Bachelor College: slot letter = fixed day+time combination
+  // A = Mon 8:45-12:30 + Mon 13:30-17:15
+  // B = Wed 8:45-12:30 + Wed 13:30-17:15 (also Mon 13:30-17:15 for 5+6)
+  // C = Tue 8:45-12:30 + Fri 13:30-17:15
+  // D = Fri 8:45-12:30 + Wed 13:30-17:15
+  // E = Thu 8:45-12:30 + Tue 13:30-17:15
+
+  // Per TU/e official grid:
+  // Rows: 1+2 (8:45-10:30), 3+4 (10:45-12:30), 5+6 (13:30-15:15), 7+8 (15:30-17:15), 9+10 (17:30-19:15)
+  // Cols: Mon, Tue, Wed, Thu, Fri
+  // Slot A: Mon rows 1-4 + Mon rows 5-8 + Thu rows 5-8
+  // Slot B: Wed rows 1-4 + Mon rows 5-8 (wait - re-check)
+  // Per official table:
+  //          Mon    Tue    Wed    Thu    Fri
+  // 1+2:      A      C      B      E      D
+  // 3+4:      A      C      B      E      D
+  // 5+6:      B      E      D      A      C
+  // 7+8:      B      E      D      A      C
+  // 9+10:     E      D      A      B      -
+
+  const TUE_GRID = {
+    // [rowIndex][dayIndex] = slotLetter
+    // rows: 0='8:45-10:30', 1='10:45-12:30', 2='13:30-15:15', 3='15:30-17:15', 4='17:30-19:15'
+    // days: 0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri
+    0: ['A','C','B','E','D'],
+    1: ['A','C','B','E','D'],
+    2: ['B','E','D','A','C'],
+    3: ['B','E','D','A','C'],
+    4: ['E','D','A','B',null],
+  };
+
+  const SLOT_LABELS = [
+    {row:'8:45',end:'10:30',label:'1+2'},
+    {row:'10:45',end:'12:30',label:'3+4'},
+    {row:'13:30',end:'15:15',label:'5+6'},
+    {row:'15:30',end:'17:15',label:'7+8'},
+    {row:'17:30',end:'19:15',label:'9+10'},
+  ];
+  const DAY_LABELS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+
+  let studyCurrentQ = 1;
+
+  function setStudyQ(q) {
+    studyCurrentQ = q;
+    // Update button styles
+    [1,2,3,4].forEach(i => {
+      const btn = document.getElementById('sq-btn-' + i);
+      if (!btn) return;
+      const col = qColors[i-1];
+      btn.style.background = i === q ? col.header : 'var(--bg2)';
+      btn.style.color = i === q ? '#fff' : 'var(--text2)';
+    });
+    renderScheduleGrid(q);
+  }
+
+  function renderScheduleGrid(q) {
+    const el = document.getElementById('study-schedule-grid');
+    if (!el) return;
+    const courses = STUDY_DATA.courses.filter(c => c.quarter === q);
+
+    // Build slot→course map
+    const slotMap = {};
+    courses.forEach(c => {
+      const slot = c.timeslot.toUpperCase().replace('C1','C');
+      if (!slotMap[slot]) slotMap[slot] = [];
+      slotMap[slot].push(c);
+    });
+
+    // Build grid HTML
+    let html = '<div class="sched-grid">';
+    // Header row
+    html += '<div class="sched-header">Time</div>';
+    DAY_LABELS.forEach(d => html += `<div class="sched-header">${d.substring(0,3)}</div>`);
+
+    // Data rows
+    SLOT_LABELS.forEach((slot, ri) => {
+      html += `<div class="sched-time"><div>${slot.row}</div><div class="sched-time-hours">${slot.end}</div></div>`;
+      for (let di = 0; di < 5; di++) {
+        const letter = TUE_GRID[ri][di];
+        const coursesHere = letter && slotMap[letter] ? slotMap[letter] : [];
+        if (coursesHere.length) {
+          html += `<div class="sched-cell" style="background:transparent;border:none">`;
+          coursesHere.forEach(c => {
+            html += `<div class="sched-course sched-mandatory" style="background:${c.color}" onclick="showStudyCourse('${c.code}')">
+              <div class="sched-course-name">${esc(c.name)}</div>
+              <div class="sched-course-code">${esc(c.code)} · ${esc(c.timeslot)}</div>
+            </div>`;
+          });
+          html += '</div>';
+        } else {
+          html += '<div class="sched-cell"></div>';
+        }
+      }
+    });
+    html += '</div>';
+
+    // Legend + note
+    const qCourses = STUDY_DATA.courses.filter(c => c.quarter === q);
+    html += '<div class="sched-legend" style="margin-top:10px;">';
+    qCourses.forEach(c => {
+      html += `<div class="sched-legend-item"><div class="sched-legend-dot" style="background:${c.color}"></div><span style="color:var(--text2)">${esc(c.code)} — ${esc(c.name)}</span></div>`;
+    });
+    if (!qCourses.length) html += '<div style="color:var(--text3);font-size:12px;">No mandatory courses this quarter</div>';
+    html += '</div>';
+
+    // Mandatory note
+    html += `<div style="margin-top:10px;font-size:11px;color:var(--text3);font-family:var(--mono);">
+      ⚠️ Timeslots show <strong style="color:var(--text2)">when the slot occurs</strong> — actual lecture hours depend on OSIRIS registration.
+      Lecture 'hours' at TU/e = 45 min each. Lunch break 12:30-13:30.
+      Mandatory attendance: check per course — most lectures are not formally mandatory but practicals/labs often are.
+      <a href="https://educationguide.tue.nl/practical-info/time-slots" target="_blank" class="study-link" style="margin-left:4px;">TU/e timeslot overview ↗</a>
+    </div>`;
+
+    el.innerHTML = html;
+  }
+
 </script>
+
+<!-- NOTES MODAL -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Add note</h3>
+    <div class="form-group"><label>Title</label><input type="text" id="f-name" placeholder="Note title"></div>
+    <div class="form-group"><label>Content</label><textarea id="f-note" placeholder="Write your note..."></textarea></div>
+    <div class="form-group"><label>Link (optional)</label><input type="url" id="f-link" placeholder="https://..."></div>
+    <div style="display:none" id="f-priority-group"><select id="f-priority"><option value="medium">Medium</option></select></div>
+    <div style="display:none" id="f-cat-group"><select id="f-cat"><option value="Other">Other</option></select></div>
+    <div class="modal-actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="save" onclick="saveItem()">Save</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

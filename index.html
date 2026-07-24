@@ -73,82 +73,68 @@
   .dot-software { background: #ff7b72; }
   .filter-btn.active .dot { box-shadow: 0 0 6px 1px currentColor; }
 
-  /* PROJECT CARDS — Printables style */
+  /* PROJECT CARDS */
   .projects-section { max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem; }
-  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .projects-grid { grid-template-columns: 1fr; } }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 
-  .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s, transform 0.15s; cursor: pointer; }
-  .project-card:hover { border-color: var(--border2); transform: translateY(-2px); }
-  .project-card.open { border-color: var(--accent); }
+  .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s; border-left: 3px solid var(--border); }
+  .project-card:hover { border-color: var(--border2); }
   .project-card.hidden { display: none; }
+  /* WHERE color — left border */
+  .project-card[data-cat*="home"]       { border-left-color: #2dd4bf; }
+  .project-card[data-cat*="work"]       { border-left-color: var(--orange); }
+  .project-card[data-cat*="study"]      { border-left-color: #a3e635; }
+  .project-card[data-cat*="internship"] { border-left-color: #f778ba; }
 
-  /* COVER PHOTO */
-  .card-cover { width: 100%; aspect-ratio: 4/3; background: var(--bg3); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
-  .project-card:hover .card-cover img { transform: scale(1.04); }
-  .card-cover-placeholder { font-size: 42px; opacity: 0.18; }
-  .card-cover-placeholder-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .card-summary { padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+  .card-summary:hover .card-title { color: var(--accent); }
 
-  /* WHERE color bar at bottom of photo */
-  .card-where-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
-  .project-card[data-cat*="home"]       .card-where-bar { background: #2dd4bf; }
-  .project-card[data-cat*="work"]       .card-where-bar { background: var(--orange); }
-  .project-card[data-cat*="study"]      .card-where-bar { background: #a3e635; }
-  .project-card[data-cat*="internship"] .card-where-bar { background: #f778ba; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .card-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .icon-embedded { background: rgba(35,134,54,0.15); }
+  .icon-firmware  { background: rgba(31,111,235,0.15); }
+  .icon-hardware  { background: rgba(158,106,3,0.15); }
+  .icon-printing  { background: rgba(137,87,229,0.15); }
+  .icon-software  { background: rgba(182,35,36,0.15); }
+  .icon-home      { background: rgba(17,88,167,0.15); }
 
-  /* 3D print badge on photo */
-  .print-badge { position: absolute; top: 8px; right: 8px; font-size: 12px; background: rgba(13,17,23,0.72); border-radius: 4px; padding: 2px 6px; backdrop-filter: blur(4px); }
+  /* 3D PRINT BADGE */
+  .print-badge { position: absolute; top: 14px; right: 14px; font-size: 13px; opacity: 0.85; }
+  .card-summary { position: relative; }
 
-  /* CARD BODY (always visible) */
-  .card-body { padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .card-title { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.35; transition: color 0.15s; }
-  .project-card:hover .card-title { color: var(--accent); }
-  .card-short-desc { font-size: 12px; color: var(--text2); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-  .card-footer { display: flex; align-items: center; justify-content: space-between; padding: 0 14px 10px; flex-wrap: wrap; gap: 5px; }
-  .card-badges { display: flex; flex-wrap: wrap; gap: 4px; }
-  .badge { font-family: var(--mono); font-size: 9px; padding: 2px 6px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
-  .badge-solo       { color: var(--accent);  border-color: var(--accent2);  background: rgba(31,111,235,0.1); }
-  .badge-team       { color: var(--green);   border-color: #238636;         background: rgba(63,185,80,0.1); }
-  .badge-home       { color: #2dd4bf;        border-color: #0d9488;         background: rgba(13,148,136,0.1); }
-  .badge-work       { color: var(--orange);  border-color: #9e6a03;         background: rgba(158,106,3,0.1); }
-  .badge-study      { color: #a3e635;        border-color: #65a30d;         background: rgba(101,163,13,0.1); }
-  .badge-internship { color: #f778ba;        border-color: #be185d;         background: rgba(190,24,93,0.1); }
-  .card-expand-hint { font-family: var(--mono); font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: 3px; transition: color 0.15s; flex-shrink: 0; }
+  .card-expand-hint { font-family: var(--mono); font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: 4px; transition: color 0.15s; margin-right: 22px; }
   .card-expand-hint .arrow { transition: transform 0.25s; display: inline-block; }
-  .project-card.open .card-expand-hint .arrow { transform: rotate(90deg); color: var(--accent); }
+  .project-card.open .card-expand-hint .arrow { transform: rotate(90deg); }
   .project-card.open .card-expand-hint { color: var(--accent); }
 
+  .card-title { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; transition: color 0.15s; }
+  .card-short-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card-tag { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border-radius: 4px; background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+  /* Type indicator icons on cards */
+  .type-icons { display: flex; gap: 5px; align-items: center; margin-top: 2px; }
+  .type-icon { font-size: 11px; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; font-family: var(--mono); color: var(--text2); }
+  .type-icon-hw  { border-color: var(--orange); color: var(--orange); background: rgba(210,153,34,0.08); }
+  .type-icon-emb { border-color: var(--green);  color: var(--green);  background: rgba(63,185,80,0.08); }
+  .type-icon-sw  { border-color: #ff7b72;        color: #ff7b72;       background: rgba(248,113,113,0.08); }
+
   /* EXPANDED DETAIL */
-  .card-detail { display: none; border-top: 1px solid var(--border); padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .card-detail { display: none; border-top: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .project-card:not(.open) .card-detail { display: none; }
   .project-card.open .card-detail { display: flex; }
 
-  .detail-section-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 5px; }
-  .detail-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .detail-section-label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 6px; }
+  .detail-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
 
-  /* PHOTO THUMBNAILS in detail */
+  /* COVER IMAGE */
+  .card-cover { width: 100%; height: 160px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+  .card-cover-wrap { position: relative; overflow: hidden; background: var(--bg3); }
+  .card-cover-empty { width: 100%; height: 0px; } /* hidden when no image */
+
+  /* PHOTO GRID */
   .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .photo-slot { aspect-ratio: 1; border-radius: 6px; background: var(--bg3); border: 1px dashed var(--border2); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text3); }
-  .photo-img { aspect-ratio: 1; border-radius: 6px; object-fit: cover; width: 100%; border: 1px solid var(--border); display: block; transition: opacity 0.2s; }
-  .photo-img:hover { opacity: 0.85; cursor: zoom-in; }
-
-  /* Lightbox */
-  .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 1000; align-items: center; justify-content: center; }
-  .lightbox.open { display: flex; }
-  .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 10px; }
-  .lightbox-close { position: absolute; top: 18px; right: 24px; font-size: 28px; color: #fff; cursor: pointer; opacity: 0.7; line-height: 1; }
-  .lightbox-close:hover { opacity: 1; }
-
-  .card-materials { display: flex; flex-wrap: wrap; gap: 6px; }
-  .mat-badge { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 4px; border: 1px solid; }
-  .mat-3d-self   { color: var(--purple); border-color: #8957e5; background: rgba(137,87,229,0.1); }
-  .mat-purchased { color: var(--green);  border-color: #238636; background: rgba(35,134,54,0.1); }
-  .mat-designed  { color: var(--accent); border-color: var(--accent2); background: rgba(31,111,235,0.1); }
-
-  .card-footer-detail { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--text3); padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 4px; }
+  .photo-slot { aspect-ratio: 1; border-radius: 6px; background: var(--bg3); border: 1px dashed var(--border2); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text3); overflow: hidden; }
+  .photo-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 
   .card-materials { display: flex; flex-wrap: wrap; gap: 6px; }
   .mat-badge { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 4px; border: 1px solid; }
@@ -369,313 +355,453 @@
 
       <!-- HAT RACK -->
       <div class="project-card" data-cat="home printing">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🎩</span></div>
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Hatrack-filled.png" alt="Hat rack full of hats" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-home">🎩</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Hat Rack</div>
-          <div class="card-short-desc">Wall-mounted rack with 30+ hooks, self-designed in SolidWorks and printed at home.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Wall-mounted hat rack with 30+ hooks, self-designed in SolidWorks and printed at home.</div>
+          <div class="card-tags"><span class="card-tag">SolidWorks</span><span class="card-tag">PLA</span><span class="card-tag">Bambu A1</span><span class="card-tag">Home</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">30+ hooks individually modelled in SolidWorks for a clean, consistent finish. Printed on the Bambu A1 in PLA.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-designed">✏️ Self designed — SolidWorks</span><span class="mat-badge mat-3d-self">🖨️ 3D printed — self · PLA</span></div></div>
-          <div class="card-footer-detail"><span>2024 · At home</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Wall-mounted hat rack with 30+ hooks, fully designed in SolidWorks using a personal maker account. Each hook individually modelled for a clean, consistent finish. Printed at home on the Bambu A1 in PLA.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Hatrack-filled.png" alt="Hat rack full of hats"></div>
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Hatrack-empty.png" alt="Hat rack empty"></div>
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Hatrack-design.png" alt="Hat rack SolidWorks design"></div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-designed">✏️ Self designed — SolidWorks</span>
+              <span class="mat-badge mat-3d-self">🖨️ 3D printed — self · PLA</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
         </div>
       </div>
 
       <!-- AUTOMATED CURTAIN -->
       <div class="project-card" data-cat="home printing">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🪟</span></div>
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-home">🪟</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Automated Curtain</div>
-          <div class="card-short-desc">Motorised curtain system — in design phase with custom 3D printed adaptations.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Motorised curtain system — currently in design phase with custom 3D printed adaptations.</div>
+          <div class="card-tags"><span class="card-tag">Home Automation</span><span class="card-tag">Motor</span><span class="card-tag">Bambu Lab</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">Base model from Bambu Lab's library, with custom adaptations in progress. Target: physical button and automatic time schedule control.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-3d-self">🖨️ 3D printed — self</span><span class="mat-badge mat-purchased">🛒 Parts to be purchased</span></div></div>
-          <div class="card-footer-detail"><span>2024 — ongoing · At home</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Motorised curtain system currently in design phase. Base model sourced from Bambu Lab's model library, with custom adaptations in progress for fit and mounting. Target: physical button and automatic time schedule control.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-3d-self">🖨️ 3D printed — self</span>
+              <span class="mat-badge mat-purchased">🛒 Parts to be purchased</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 — ongoing · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
         </div>
       </div>
 
       <!-- DIMMER -->
       <div class="project-card" data-cat="home">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">💡</span></div>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-home">💡</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Rotary Dimmer Switches</div>
-          <div class="card-short-desc">Replaced wall switches with ECO-DIM.04 triple dimmers, tuned for filament lamps.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Replaced wall switches with ECO-DIM.04 triple dimmers. Self-installed, tuned for filament lamps.</div>
+          <div class="card-tags"><span class="card-tag">ECO-DIM.04</span><span class="card-tag">Kopp HK05</span><span class="card-tag">E27</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">Triple ECO-DIM.04 rotary dimmers in a Kopp HK05 frame. Self-installed, tuned for low-wattage E27 filament lamps without flicker or buzz.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span></div></div>
-          <div class="card-footer-detail"><span>2024 · At home</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Replaced standard wall switches with triple ECO-DIM.04 rotary dimmers in a Kopp HK05 frame. Self-installed — hardware purchased off the shelf. Carefully tuned for low-wattage E27 filament lamps without flicker or buzz.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
         </div>
       </div>
 
       <!-- SMART CLOCK -->
       <div class="project-card" data-cat="embedded printing software home">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🕐</span></div>
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-firmware">🕐</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Smart Alarm Clock — WT32-ETH01</div>
-          <div class="card-short-desc">ESP32-based smart clock with TFT display, BME680 sensor, NTP and weather integration.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">ESP32-based smart clock with TFT display, touch, environmental sensor and NTP sync.</div>
+          <div class="card-tags"><span class="card-tag">ESP32</span><span class="card-tag">TFT</span><span class="card-tag">BME680</span><span class="card-tag">PlatformIO</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">WT32-ETH01 board with ST7796 TFT, FT6336 capacitive touch, BME680 and DS3231 RTC. NTP sync, OpenWeatherMap, theme switching, analog and digital clock modes.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span></div></div>
-          <div class="card-footer-detail"><span>2024 · At home</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">ESP32-based smart clock built on the WT32-ETH01 board. Features ST7796 TFT display, FT6336 capacitive touch, BME680 environmental sensor (temp/humidity/pressure) and DS3231 RTC. WiFi/NTP time sync, OpenWeatherMap integration, theme switching, and both analog and digital clock UI modes.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
         </div>
       </div>
 
       <!-- SOLENOID CONTROLLER -->
       <div class="project-card" data-cat="embedded printing work">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🔧</span></div>
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-embedded">🔧</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Solenoid Valve Controller</div>
-          <div class="card-short-desc">Arduino Mega with 24 solenoid valves, MCP23017 I²C expanders and NEMA14 stepper drivers.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-team">Team</span><span class="badge badge-work">Work · RiboPro</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Arduino Mega with 24 solenoid valves, MCP23017 expanders and NEMA14 stepper drivers.</div>
+          <div class="card-tags"><span class="card-tag">Arduino Mega</span><span class="card-tag">MCP23017</span><span class="card-tag">TMC2226</span><span class="card-tag">PWM</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">Arduino Mega 2560 + RAMPS 1.4, three MCP23017 expanders (400 kHz) and 24 JF-0530B 24V solenoids. PWM peak-and-hold for thermal management. 5 NEMA14 steppers via TMC2226 UART with StallGuard.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span></div></div>
-          <div class="card-footer-detail"><span>2024 · RiboPro</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Arduino Mega 2560 with RAMPS 1.4, three MCP23017 I2C expanders (400 kHz) and 24 solenoid valves (JF-0530B 24V). PWM peak-and-hold approach for thermal management. Also drives 5 NEMA14 linear steppers via TMC2226 UART drivers with StallGuard.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · RiboPro</span><span><span class="badge badge-team">Team</span><span class="badge badge-work">Work</span></span></div>
         </div>
       </div>
 
       <!-- BIOSENSOR -->
       <div class="project-card" data-cat="hardware work">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🔬</span></div>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-hardware">🔬</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Capacitive Biosensor — IDE</div>
-          <div class="card-short-desc">Interdigitated electrode biosensor for liquid level detection with FDC1004 and Elmer FEM simulation.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-work">Work · RiboPro</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">IDE biosensor for liquid level detection with FDC1004 and Elmer FEM simulation.</div>
+          <div class="card-tags"><span class="card-tag">FDC1004</span><span class="card-tag">Flex PCB</span><span class="card-tag">FEM</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">IDE biosensor for liquid level detection. Aptamer functionalization research, Elmer FEM simulation and FDC1004 hardware implementation. Electrodes via PalmSens (Netherlands).</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts — PalmSens NL</span></div></div>
-          <div class="card-footer-detail"><span>2023 · RiboPro</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Interdigitated electrode (IDE) biosensor for liquid level detection. Research into aptamer functionalization, Elmer FEM simulation and FDC1004 hardware implementation. Electrodes sourced from PalmSens (Netherlands).</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts — PalmSens NL</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2023 · RiboPro</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-work">Work</span></span></div>
         </div>
       </div>
 
       <!-- DATA VIZ -->
       <div class="project-card" data-cat="embedded work">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">📊</span></div>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-software">📊</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Syringe Test Data Visualisation</div>
           <div class="card-short-desc">Python visualisation of force/position data from a syringe pump test setup.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-team">Team</span><span class="badge badge-work">Work · RiboPro</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-tags"><span class="card-tag">Python</span><span class="card-tag">Matplotlib</span><span class="card-tag">CSV</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">Python/Spyder visualisation for a syringe pump test setup. Dual y-axes for force and position from CSV data, with state transition markers for clear test result analysis.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div class="card-footer-detail"><span>2023 · RiboPro</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Python/Spyder data visualisation for a syringe pump test setup. Plots force and position from CSV data with dual y-axes and state transition markers for clear test result analysis.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2023 · RiboPro</span><span><span class="badge badge-team">Team</span><span class="badge badge-work">Work</span></span></div>
         </div>
       </div>
 
+
       <!-- 3D PONG -->
       <div class="project-card" data-cat="hardware printing study">
-        <div class="card-cover">
-          <img src="img/pong-cover.png" alt="3D Pong full setup" onclick="openLightbox(this.src); event.stopPropagation()">
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-firmware">🏓</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">3D Pong — FPGA Game Console</div>
-          <div class="card-short-desc">2-player 3D Pong with wireless controllers, FPGA logic and custom PCBs. Team project @ Avans.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-team">Team</span><span class="badge badge-study">Study · Avans</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Fully functional 2-player 3D Pong system with wireless controllers, FPGA logic and custom PCBs. Team project @ Avans.</div>
+          <div class="card-tags"><span class="card-tag">FPGA/VHDL</span><span class="card-tag">KiCad</span><span class="card-tag">RF 433MHz</span><span class="card-tag">Basys-3</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">2nd-year EE project at Avans. Wireless bats at 10m+ range. My role: hardware/system design, RF input chain, power indicators, FPGA I/O, bat PCB design.</div></div>
-          <div><div class="detail-section-label">Key Hardware</div><div class="detail-desc">RF via RX/TX 2A-433-64 + LICAL-EDC-DS001. USB-C path: BQ24090, XC9140A501MR, MCP6541T. Change detection: 74HC574 + 74HC266 + 74HC30. Basys-3 FPGA.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid">
-            <img class="photo-img" src="img/pong-cover.png" alt="Full setup" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-gameplay.png" alt="Gameplay screenshot" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-pcbs.png" alt="PCBs close-up" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-sch-controller.png" alt="Controller schematic" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-pcb-controller.png" alt="Controller PCB layout" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-sch-console.png" alt="Console schematic" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/pong-pcb-console.png" alt="Console PCB layout" onclick="openLightbox(this.src)">
-          </div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span><span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span></div></div>
-          <div class="card-footer-detail"><span>Jan — Jun 2023 · Avans</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Built as a 2nd-year EE project at Avans. Two-player console with wireless bats operating at 10m+ range. My role covered hardware/system design, RF input chain, power & status indicators, FPGA I/O integration, and bat PCB design — including VHDL collaboration for game logic.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Key Hardware</div>
+            <div class="detail-desc">RF link via RX/TX 2A-433-64 with LICAL-EDC-DS001 encoder/decoder. USB-C power path with BQ24090, XC9140A501MR 5V boost, and MCP6541T low-battery detection. Change detection using 74HC574 + 2×74HC266 + 74HC30. Basys-3 FPGA for 1v1 and wall-mode control. LED indication via 74HC2G14 + CD4073 + RGB.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Jan — Jun 2023 · Avans</span><span><span class="badge badge-team">Team</span><span class="badge badge-study">Study</span></span></div>
         </div>
       </div>
 
       <!-- USB-C LAB POWER SUPPLY -->
       <div class="project-card" data-cat="hardware embedded printing software study">
-        <div class="card-cover">
-          <img src="img/psu-cad.png" alt="USB-C Lab PSU CAD render" onclick="openLightbox(this.src); event.stopPropagation()">
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Labvoeding.png" alt="USB-C Lab PSU CAD render" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-hardware">🔋</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">USB-C Lab Power Supply</div>
-          <div class="card-short-desc">Compact USB-C PD lab PSU, 0–20V/1A adjustable output, custom PCB and 3D printed enclosure. Team project @ Avans.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-team">Team</span><span class="badge badge-study">Study · Avans</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Compact backpack-friendly lab PSU powered by USB-C PD. Adjustable 0–20V/1A output, 5V and 12V fixed rails, custom PCB and 3D printed enclosure. Team project @ Avans.</div>
+          <div class="card-tags"><span class="card-tag">USB-C PD</span><span class="card-tag">Buck/Boost</span><span class="card-tag">ATMEGA1284P</span><span class="card-tag">KiCad</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">3rd-year EE project at Avans. USB-C PD input via ZY12PDN, ATMEGA1284P-AU control, 0–20V/1A adjustable + fixed 5V/12V rails. Menu UI with buttons, knobs and LCD. Full qualification testing: ripple, regulation, efficiency.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid">
-            <img class="photo-img" src="img/psu-cad.png" alt="PSU CAD render" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/psu-schematic.png" alt="PSU block schematic" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/psu-kicad-sch.png" alt="PSU KiCad schematic" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/psu-pcb.png" alt="PSU PCB layout" onclick="openLightbox(this.src)">
-            <div class="photo-slot">📷</div>
-            <div class="photo-slot">📷</div>
-          </div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span><span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span><span class="mat-badge mat-3d-self">🖨️ Enclosure 3D printed — self</span></div></div>
-          <div class="card-footer-detail"><span>Jan — Jun 2024 · Avans</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">3rd-year EE project at Avans. Designed and built a compact lab power supply powered by a USB-C Power Delivery source (power bank). My tasks: system design and documentation, USB-C/PD integration, DC-DC converter selection & validation, current-sensing, UI/firmware integration, 3D design & printing, and qualification testing.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Key Specs</div>
+            <div class="detail-desc">USB-C PD input via ZY12PDN trigger module. ATMEGA1284P-AU control unit. Adjustable output 0–20V / 0–1A plus fixed 5V and 12V rails. Shunt resistor current sensing. Menu-driven UI with buttons, knobs and LCD. Fuse protection. Full qualification testing: ripple, regulation, efficiency. 3D printed enclosure designed in SolidWorks.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Labvoeding.png" alt="USB-C PSU CAD render"></div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
+              <span class="mat-badge mat-3d-self">🖨️ Enclosure 3D printed — self</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Jan — Jun 2024 · Avans</span><span><span class="badge badge-team">Team</span><span class="badge badge-study">Study</span></span></div>
         </div>
       </div>
 
+
       <!-- ASML -->
       <div class="project-card" data-cat="hardware internship">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🔬</span></div>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Vref.png" alt="Voltage reference lab setup" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-hardware">🔬</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Common Voltage Reference Module</div>
-          <div class="card-short-desc">Precision analog PCBA — stable voltage reference for lithography machine subsystems. Grade 8.3 @ ASML.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship · ASML</span><span class="badge badge-internship">Grade 8.3</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Precision analog PCBA design of a stable voltage reference used across lithography machine subsystems. Graduation internship @ ASML.</div>
+          <div class="card-tags"><span class="card-tag">ASML</span><span class="card-tag">Precision Analog</span><span class="card-tag">PCBA</span><span class="card-tag">KiCad</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">EDEV department at ASML. Component research, system requirements analysis, circuit design & simulation, PCB layout, assembly and validation. Circuit not disclosable due to confidentiality.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span><span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span></div></div>
-          <div class="card-footer-detail"><span>Feb — Jul 2025 · ASML, Veldhoven</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Solo project within the EDEV department at ASML. Researched and compared precision voltage reference components, analyzed system requirements, designed and simulated circuits, created schematics and PCB layouts, assembled and validated the test board. Final grade: 8.3. Circuit design and PCB layout not disclosable due to confidentiality.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Feb — Jul 2025 · ASML, Veldhoven</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span><span class="badge badge-internship">Grade 8.3</span></span></div>
         </div>
       </div>
 
       <!-- ALTEN MICROMOUSE -->
       <div class="project-card" data-cat="hardware embedded printing software internship">
-        <div class="card-cover">
-          <img src="img/micromouse-build.png" alt="Micromouse robot" onclick="openLightbox(this.src); event.stopPropagation()">
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-embedded">🤖</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Half-size Micromouse Robot</div>
-          <div class="card-short-desc">Autonomous maze-solving robot — full electrical and mechanical design, STM32 firmware, custom PCB and 3D enclosure.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship · ALTEN</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Autonomous maze-solving robot — full electrical and mechanical design, STM32 firmware, custom PCB and 3D enclosure. Internship @ ALTEN.</div>
+          <div class="card-tags"><span class="card-tag">ALTEN</span><span class="card-tag">STM32</span><span class="card-tag">Motor Control</span><span class="card-tag">KiCad</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">Solo internship at ALTEN. Full electrical design, IR sensors GP2Y0AF15X, encoders AS5600L, DC micromotors with TB6612FNG, STM32F042K6 firmware via STM32CubeIDE, I²C/UART/PWM, SolidWorks enclosure.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid">
-            <img class="photo-img" src="img/micromouse-build.png" alt="Micromouse robot" onclick="openLightbox(this.src)">
-            <img class="photo-img" src="img/micromouse-cad.png" alt="Micromouse CAD render" onclick="openLightbox(this.src)">
-            <div class="photo-slot">📷</div>
-          </div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span><span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span><span class="mat-badge mat-3d-self">🖨️ Enclosure 3D printed — self</span></div></div>
-          <div class="card-footer-detail"><span>Sep 2023 — Jan 2024 · ALTEN, Eindhoven</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Solo internship project at ALTEN. Designed and built a half-size autonomous maze-solving robot from scratch. Responsible for full electrical design, component selection (IR sensors GP2Y0AF15X, magnetic encoders AS5600L, DC micromotors with TB6612FNG driver), STM32F042K6 firmware via STM32CubeIDE, I²C/UART/PWM integration, and SolidWorks 3D enclosure. Result: a driving micromouse.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
+              <span class="mat-badge mat-3d-self">🖨️ Enclosure 3D printed — self</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Sep 2023 — Jan 2024 · ALTEN, Eindhoven</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span></span></div>
         </div>
       </div>
 
       <!-- KULICKE & SOFFA -->
       <div class="project-card" data-cat="hardware internship">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">📐</span></div>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-hardware">📐</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Pressure Measurement Module Re-design</div>
-          <div class="card-short-desc">Re-design of a pressure measurement module for an existing production machine. MBO internship @ Kulicke &amp; Soffa.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship · K&amp;S</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Re-design of a pressure measurement module for an existing system. Graduation internship @ Kulicke &amp; Soffa.</div>
+          <div class="card-tags"><span class="card-tag">Kulicke &amp; Soffa</span><span class="card-tag">PCB Re-design</span><span class="card-tag">Pressure Sensing</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">MBO graduation internship at Kulicke &amp; Soffa. Re-designed a pressure measurement module focusing on signal integrity and control path improvements.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div><div class="detail-section-label">Materials &amp; Production</div><div class="card-materials"><span class="mat-badge mat-purchased">🛒 Parts purchased</span><span class="mat-badge mat-designed">✏️ PCB designed</span></div></div>
-          <div class="card-footer-detail"><span>Feb — Jun 2021 · Kulicke &amp; Soffa</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">MBO graduation internship at Kulicke &amp; Soffa. Re-designed a pressure measurement module for an existing machine system, focusing on signal integrity and control path improvements.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Feb — Jun 2021 · Kulicke & Soffa</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span></span></div>
         </div>
       </div>
 
       <!-- PRODRIVE REXROTH -->
       <div class="project-card" data-cat="printing internship">
-        <div class="card-cover">
-          <div class="card-cover-placeholder-wrap"><span class="card-cover-placeholder">🏭</span></div>
-          <span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-where-bar"></div>
-        </div>
-        <div class="card-body">
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-hardware">🏭</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
           <div class="card-title">Rexroth Rack Design</div>
-          <div class="card-short-desc">Rexroth rack for material handling in an ERSA reflow oven environment. MBO internship @ Prodrive.</div>
-        </div>
-        <div class="card-footer">
-          <div class="card-badges"><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship · Prodrive</span></div>
-          <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          <div class="card-short-desc">Designed a Rexroth rack for material handling in an ERSA reflow oven environment. Internship @ Prodrive Technologies.</div>
+          <div class="card-tags"><span class="card-tag">Prodrive</span><span class="card-tag">Rexroth</span><span class="card-tag">Mechanical Design</span></div>
         </div>
         <div class="card-detail">
-          <div><div class="detail-section-label">About</div><div class="detail-desc">3rd-year MBO internship at Prodrive Technologies. Designed a Rexroth rack tailored for material handling in an ERSA reflow oven production environment.</div></div>
-          <div><div class="detail-section-label">Photos</div><div class="photo-grid"><div class="photo-slot">📷</div><div class="photo-slot">📷</div><div class="photo-slot">📷</div></div></div>
-          <div class="card-footer-detail"><span>Sep 2019 — Jan 2020 · Prodrive</span></div>
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">3rd-year MBO internship at Prodrive Technologies. Designed a Rexroth rack specifically tailored for material handling in an ERSA reflow oven production environment.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Sep 2019 — Jan 2020 · Prodrive</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span></span></div>
         </div>
       </div>
 
@@ -954,17 +1080,18 @@
           <div class="edu-internships">
             <div class="edu-int-item tl-expandable" onclick="this.classList.toggle('expanded')">
               <div class="edu-int-top">
-                <img class="tl-logo-sm" src="https://logo.clearbit.com/upm.es" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="UPM">
+                <img class="tl-logo-sm" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Paper.png" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" alt="Alzheimer's research paper">
                 <div class="tl-logo-placeholder-sm" style="display:none">📄</div>
                 <div class="edu-int-info">
                   <div class="edu-int-company">Research Paper — Alzheimer's Disease &amp; Cognitive Decline</div>
+                  <div style="margin-top:8px;"><a href="https://blogs.upm.es/carlos-platero/wp-content/uploads/sites/815/2025/01/TFG_Geerts_Augustinus_AUGUSTINUS-HENDRIK-L.pdf" target="_blank"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/images/Paper.png" alt="Paper cover" style="width:100%;max-width:180px;border-radius:6px;border:1px solid var(--border);display:block;" onerror="this.style.display='none'"></a></div>
                   <div class="edu-int-meta">Investigating Mild Cognitive Impairment Subtypes · Grade 8.5</div>
                 </div>
                 <span class="expand-arrow">▶</span>
               </div>
               <div class="tl-expand-body">
                 <div class="tl-desc">Developed predictive models for MCI-to-Alzheimer's progression using ADNI biomarker data. Built data visualisation algorithms in Python/Spyder to categorize subjects across Amyloid Positive and FDG biomarker groups.</div>
-                <div style="margin-top:8px;"><a href="https://blogs.upm.es/carlos-platero/wpcontent/uploads/sites/815/2025/01/TFG_Geerts_Augustinus_AUGUSTINUS-HENDRIKL.pdf" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;">🔗 Read research paper ↗</a></div>
+                <div style="margin-top:8px;"><a href="https://blogs.upm.es/carlos-platero/wp-content/uploads/sites/815/2025/01/TFG_Geerts_Augustinus_AUGUSTINUS-HENDRIK-L.pdf" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;">🔗 Read research paper ↗</a></div>
                 <div class="tl-tags" style="margin-top:8px;"><span class="tl-tag">Erasmus+</span><span class="tl-tag">Python</span><span class="tl-tag">Research</span><span class="tl-tag">Biomarkers</span><span class="tl-tag">ADNI</span></div>
               </div>
             </div>
@@ -1129,12 +1256,6 @@
   </div>
 </div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
-  <img id="lightbox-img" src="" alt="">
-</div>
-
 <footer>
   <a href="https://www.linkedin.com/in/stijn-geerts-665039257/" target="_blank">LinkedIn</a> ·
   <a href="https://github.com/Stinos3" target="_blank">GitHub</a> ·
@@ -1197,11 +1318,29 @@
   });
 
   // Expand cards
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.photo-img')) return;
+  document.querySelectorAll('.card-summary').forEach(summary => {
+    summary.addEventListener('click', () => {
+      const card = summary.closest('.project-card');
       card.classList.toggle('open');
     });
+  });
+
+  // Inject type icons into each card based on data-cat
+  document.querySelectorAll('.project-card').forEach(card => {
+    const cat = card.dataset.cat || '';
+    const icons = [];
+    if (cat.includes('hardware')) icons.push('<span class="type-icon type-icon-hw">⚙️ Hardware</span>');
+    if (cat.includes('embedded')) icons.push('<span class="type-icon type-icon-emb">🔌 Embedded</span>');
+    if (cat.includes('software')) icons.push('<span class="type-icon type-icon-sw">💻 Software</span>');
+    if (icons.length) {
+      const tagsEl = card.querySelector('.card-tags');
+      if (tagsEl) {
+        const iconsDiv = document.createElement('div');
+        iconsDiv.className = 'type-icons';
+        iconsDiv.innerHTML = icons.join('');
+        tagsEl.after(iconsDiv);
+      }
+    }
   });
 
   // Send mail via mailto
@@ -1223,18 +1362,6 @@
     const step = () => { n = Math.min(n + 1, target); el.textContent = n; if (n < target) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
-  // Lightbox
-  function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
   const cards = document.querySelectorAll('.project-card');
   const cats = new Set([...cards].flatMap(c => (c.dataset.cat || '').split(' ')));
   animateNum('stat-total', cards.length);
