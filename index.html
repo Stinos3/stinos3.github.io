@@ -285,6 +285,23 @@
   .modal-inner .photo-slot img { object-fit: cover; transition: transform 0.25s; }
   .modal-inner .photo-slot:hover img { transform: scale(1.04); }
 
+  /* 3D MODEL VIEW */
+  .model-slot { display: none; }
+  .modal-inner .model-slot { display: block; position: relative; grid-column: 1 / -1; aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; cursor: grab; background: radial-gradient(ellipse at center, #1c2330 0%, var(--bg) 75%); }
+  .modal-inner .model-slot:active { cursor: grabbing; }
+  .model-slot canvas, .lb-model canvas { display: block; width: 100% !important; height: 100% !important; }
+  .model-hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 10px; color: var(--text3); pointer-events: none; }
+  .model-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--text3); pointer-events: none; }
+  .model-expand { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border2); background: rgba(33,38,45,0.85); color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .model-expand:hover { background: var(--border); }
+  .model-tabs { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 1; }
+  .model-tab { font-family: var(--mono); font-size: 11px; padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border2); background: rgba(33,38,45,0.85); color: var(--text2); cursor: pointer; transition: all 0.15s; }
+  .model-tab:hover { color: var(--text); }
+  .model-tab.active { color: var(--text); border-color: var(--accent); background: rgba(31,111,235,0.25); }
+  .lb-model { display: none; position: relative; width: min(100%, 1400px); height: calc(100vh - 90px); cursor: grab; }
+  .lightbox.is-model .lb-model { display: block; }
+  .lightbox.is-model #lb-img { display: none; }
+
   /* PHOTO LIGHTBOX */
   .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.94); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 24px 72px; }
   .lightbox.show { display: flex; animation: fadeIn 0.15s ease; }
@@ -419,6 +436,7 @@
           <div>
             <div class="detail-section-label">Photos</div>
             <div class="photo-grid">
+              <div class="photo-slot model-slot" data-model="img/hatrack-wallmount.stl|img/hatrack-stick.stl|img/hatrack-hook.stl" data-labels="Wall mount|Stick|Hook" data-alt="Hat rack"></div>
               <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-filled.png" alt="Hat rack full of hats"></div>
               <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-empty.png" alt="Hat rack empty"></div>
               <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-design.png" alt="Hat rack SolidWorks design"></div>
@@ -1169,6 +1187,7 @@
   <button class="lb-btn lb-close" id="lb-close" aria-label="Close">✕</button>
   <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">‹</button>
   <img id="lb-img" src="" alt="">
+  <div class="lb-model" id="lb-model"></div>
   <div class="lightbox-caption" id="lb-caption"></div>
   <button class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
 </div>
@@ -1245,13 +1264,39 @@
       if (el && el.style.display !== 'none') modalInner.appendChild(el.cloneNode(true));
     });
     // Drop empty photo placeholders; hide the Photos block if nothing is left
-    modalInner.querySelectorAll('.photo-slot').forEach(slot => { if (!slot.querySelector('img')) slot.remove(); });
+    modalInner.querySelectorAll('.photo-slot:not(.model-slot)').forEach(slot => { if (!slot.querySelector('img')) slot.remove(); });
     modalInner.querySelectorAll('.photo-grid').forEach(grid => {
       if (!grid.children.length) grid.parentElement.remove();
     });
     // Collect all images (cover + photos, no duplicates) for the lightbox
     const seen = new Set();
     lbImages = [];
+    // 3D models: live rotating viewer in the project, plus a fullscreen button
+    // A slot can hold several parts: data-model="a.stl|b.stl", data-labels="A|B"
+    modalInner.querySelectorAll('.model-slot').forEach(slot => {
+      const urls = slot.dataset.model.split('|');
+      const labels = (slot.dataset.labels || '').split('|');
+      const items = urls.map((url, i) => ({ model: url, alt: (slot.dataset.alt || '3D model') + (labels[i] ? ' — ' + labels[i] : '') + ' (3D)' }));
+      lbImages.push(...items);
+      let current = 0, dispose = null;
+      slot.innerHTML =
+        (urls.length > 1 ? '<div class="model-tabs">' + labels.map((l, i) => '<button class="model-tab' + (i ? '' : ' active') + '" data-i="' + i + '">' + l + '</button>').join('') + '</div>' : '') +
+        '<span class="model-hint">drag to rotate · scroll to zoom</span><button class="model-expand" title="Fullscreen" aria-label="Fullscreen">⛶</button>';
+      const show = i => {
+        current = i;
+        if (dispose) { modelDisposers = modelDisposers.filter(d => d !== dispose); dispose(); dispose = null; }
+        slot.querySelectorAll('.model-tab').forEach(t => t.classList.toggle('active', +t.dataset.i === i));
+        slot.querySelectorAll('.model-loading').forEach(el => el.remove());
+        slot.insertAdjacentHTML('afterbegin', '<div class="model-loading">loading 3D model…</div>');
+        mountModelWhenReady(slot, urls[i], d => { dispose = d; modelDisposers.push(d); });
+      };
+      slot.querySelectorAll('.model-tab').forEach(t => t.addEventListener('click', e => { e.stopPropagation(); show(+t.dataset.i); }));
+      slot.querySelector('.model-expand').addEventListener('click', e => {
+        e.stopPropagation();
+        openLightbox(lbImages.indexOf(items[current]));
+      });
+      show(0);
+    });
     modalInner.querySelectorAll('.card-cover, .photo-slot img').forEach(img => {
       if (!seen.has(img.src)) { seen.add(img.src); lbImages.push({ src: img.src, alt: img.alt }); }
       img.addEventListener('click', e => {
@@ -1267,11 +1312,33 @@
   function closeProject() {
     modal.classList.remove('show');
     document.body.classList.remove('no-scroll');
+    modelDisposers.forEach(d => d());
+    modelDisposers = [];
+  }
+
+  // 3D viewer helpers (window.mountModel is provided by the module script below)
+  let modelDisposers = [];
+  let lbModelDispose = null;
+  const lbModel = document.getElementById('lb-model');
+  function mountModelWhenReady(container, url, onMounted) {
+    if (window.mountModel) onMounted(window.mountModel(container, url));
+    else window.addEventListener('model-viewer-ready', () => onMounted(window.mountModel(container, url)), { once: true });
+  }
+  function clearLightboxModel() {
+    if (lbModelDispose) { lbModelDispose(); lbModelDispose = null; }
+    lbModel.innerHTML = '';
   }
 
   function showLightboxImage() {
     const item = lbImages[lbIndex];
-    lbImg.src = item.src;
+    clearLightboxModel();
+    lightbox.classList.toggle('is-model', !!item.model);
+    if (item.model) {
+      lbModel.innerHTML = '<div class="model-loading">loading 3D model…</div>';
+      mountModelWhenReady(lbModel, item.model, d => { lbModelDispose = d; });
+    } else {
+      lbImg.src = item.src;
+    }
     lbImg.alt = item.alt;
     lbCaption.textContent = (item.alt || '') + (lbImages.length > 1 ? '  ·  ' + (lbIndex + 1) + ' / ' + lbImages.length : '');
   }
@@ -1283,7 +1350,7 @@
     lightbox.classList.add('show');
   }
 
-  function closeLightbox() { lightbox.classList.remove('show'); }
+  function closeLightbox() { lightbox.classList.remove('show'); clearLightboxModel(); }
   function stepLightbox(dir) {
     lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
     showLightboxImage();
@@ -1353,6 +1420,95 @@
   const cats = new Set([...cards].flatMap(c => (c.dataset.cat || '').split(' ')));
   animateNum('stat-total', cards.length);
   animateNum('stat-cats', cats.size);
+</script>
+
+<!-- 3D MODEL VIEWER (three.js) -->
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  const geometryCache = new Map();
+  function loadGeometry(url) {
+    if (!geometryCache.has(url)) {
+      geometryCache.set(url, new Promise((resolve, reject) => {
+        new STLLoader().load(url, geo => {
+          geo.rotateX(-Math.PI / 2);          // printer Z-up -> three.js Y-up
+          geo.center();
+          geo.computeVertexNormals();
+          geo.computeBoundingSphere();
+          resolve(geo);
+        }, undefined, reject);
+      }));
+    }
+    return geometryCache.get(url);
+  }
+
+  window.mountModel = function (container, url) {
+    let disposed = false, frame = 0, renderer, controls, ro;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 5000);
+    scene.add(new THREE.HemisphereLight(0xdfe8f5, 0x1a1f27, 1.1));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(1, 1.4, 1.2); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x58a6ff, 0.8); rim.position.set(-1.2, 0.4, -1); scene.add(rim);
+
+    loadGeometry(url).then(geo => {
+      if (disposed) return;
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xc9d1d9, roughness: 0.55, metalness: 0.05 }));
+      scene.add(mesh);
+      const r = geo.boundingSphere.radius;
+      camera.position.set(r * 1.15, r * 0.65, r * 1.6);
+      camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+      const loading = container.querySelector('.model-loading');
+      if (loading) loading.remove();
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.2;     // slow turn
+      controls.enablePan = false;
+      controls.minDistance = r * 0.8;
+      controls.maxDistance = r * 8;
+
+      const resize = () => {
+        const w = container.clientWidth, h = container.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        // Keep the whole model in view, also on narrow (portrait) screens
+        const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+        const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+        const dist = (r * 0.75) / Math.sin(Math.min(vHalf, hHalf));
+        camera.position.setLength(dist);
+      };
+      ro = new ResizeObserver(resize); ro.observe(container); resize();
+
+      const loop = () => { frame = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); };
+      loop();
+    }).catch(() => {
+      const loading = container.querySelector('.model-loading');
+      if (loading) loading.textContent = '3D model could not be loaded';
+    });
+
+    return function dispose() {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      if (ro) ro.disconnect();
+      if (controls) controls.dispose();
+      if (renderer) { renderer.dispose(); renderer.domElement.remove(); }
+    };
+  };
+  window.dispatchEvent(new Event('model-viewer-ready'));
 </script>
 </body>
 </html>
