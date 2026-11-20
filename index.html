@@ -287,7 +287,7 @@
 
   /* 3D MODEL VIEW */
   .model-slot { display: none; }
-  .modal-inner .model-slot { display: block; position: relative; grid-column: 1 / -1; aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; cursor: grab; background: radial-gradient(ellipse at center, #1c2330 0%, var(--bg) 75%); }
+  .modal-inner .model-slot { display: block; position: relative; grid-column: 1 / -1; aspect-ratio: auto; height: 70vh; max-height: 640px; width: 100%; cursor: grab; background: radial-gradient(ellipse at center, #1c2330 0%, var(--bg) 75%); }
   .modal-inner .model-slot:active { cursor: grabbing; }
   .model-slot canvas, .lb-model canvas { display: block; width: 100% !important; height: 100% !important; }
   .model-hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: 10px; color: var(--text3); pointer-events: none; }
@@ -416,61 +416,22 @@
   <div class="projects-section">
     <div class="projects-grid" id="grid">
 
-      <!-- HAT RACK -->
-      <div class="project-card" data-cat="home printing">
-        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-filled.png" alt="Hat rack full of hats" onerror="this.parentElement.style.display='none'"></div>
-        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+      <!-- ASML -->
+      <div class="project-card" data-cat="hardware internship">
+        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Vref.png" alt="Voltage reference lab setup" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary">
           <div class="card-top">
-            <div class="card-icon icon-home">🎩</div>
+            <div class="card-icon icon-hardware">🔬</div>
             <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
           </div>
-          <div class="card-title">Hat Rack</div>
-          <div class="card-short-desc">Wall-mounted hat rack with 30+ hooks, self-designed in SolidWorks and printed at home.</div>
-          <div class="card-tags"><span class="card-tag">SolidWorks</span><span class="card-tag">PLA</span><span class="card-tag">Bambu A1</span><span class="card-tag">Home</span></div>
+          <div class="card-title">Common Voltage Reference Module — ASML</div>
+          <div class="card-short-desc">Graduation internship at ASML (Veldhoven): precision analog PCBA design of a stable voltage reference used across ASML lithography machine subsystems.</div>
+          <div class="card-tags"><span class="card-tag">ASML</span><span class="card-tag">Precision Analog</span><span class="card-tag">PCBA</span><span class="card-tag">KiCad</span></div>
         </div>
         <div class="card-detail">
           <div>
             <div class="detail-section-label">About</div>
-            <div class="detail-desc">Wall-mounted hat rack with 30+ hooks, fully designed in SolidWorks using a personal maker account. Each hook individually modelled for a clean, consistent finish. Printed at home on the Bambu A1 in PLA.</div>
-          </div>
-          <div>
-            <div class="detail-section-label">Photos</div>
-            <div class="photo-grid">
-              <div class="photo-slot model-slot" data-model="img/hatrack-wallmount.stl|img/hatrack-stick.stl|img/hatrack-hook.stl" data-labels="Wall mount|Stick|Hook" data-alt="Hat rack"></div>
-              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-filled.png" alt="Hat rack full of hats"></div>
-              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-empty.png" alt="Hat rack empty"></div>
-              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-design.png" alt="Hat rack SolidWorks design"></div>
-            </div>
-          </div>
-          <div>
-            <div class="detail-section-label">Materials &amp; Production</div>
-            <div class="card-materials">
-              <span class="mat-badge mat-designed">✏️ Self designed — SolidWorks</span>
-              <span class="mat-badge mat-3d-self">🖨️ 3D printed — self · PLA</span>
-            </div>
-          </div>
-          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
-        </div>
-      </div>
-
-      
-      
-      <!-- SMART CLOCK -->
-      <div class="project-card" data-cat="embedded printing software home">
-        <div class="card-cover-wrap"><div class="card-cover-placeholder">⏰</div></div>
-        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
-          <div class="card-top">
-            <div class="card-icon icon-firmware">🕐</div>
-            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
-          </div>
-          <div class="card-title">Smart Alarm Clock — WT32-ETH01</div>
-          <div class="card-short-desc">ESP32-based smart clock with TFT display, touch, environmental sensor and NTP sync.</div>
-          <div class="card-tags"><span class="card-tag">ESP32</span><span class="card-tag">TFT</span><span class="card-tag">BME680</span><span class="card-tag">PlatformIO</span></div>
-        </div>
-        <div class="card-detail">
-          <div>
-            <div class="detail-section-label">About</div>
-            <div class="detail-desc">ESP32-based smart clock built on the WT32-ETH01 board. Features ST7796 TFT display, FT6336 capacitive touch, BME680 environmental sensor (temp/humidity/pressure) and DS3231 RTC. WiFi/NTP time sync, OpenWeatherMap integration, theme switching, and both analog and digital clock UI modes.</div>
+            <div class="detail-desc">Graduation internship at ASML in Veldhoven — a solo project within the EDEV department. Researched and compared precision voltage reference components, analyzed system requirements, designed and simulated circuits, created schematics and PCB layouts, assembled and validated the test board. Final grade: 8.3. Circuit design and PCB layout not disclosable due to confidentiality.</div>
           </div>
           <div>
             <div class="detail-section-label">Photos</div>
@@ -484,14 +445,13 @@
             <div class="detail-section-label">Materials &amp; Production</div>
             <div class="card-materials">
               <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
             </div>
           </div>
-          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
+          <div class="card-footer-detail"><span>Feb — Jul 2025 · ASML, Veldhoven</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span><span class="badge badge-internship">Grade 8.3</span></span></div>
         </div>
       </div>
 
-      
-      
       <!-- 3D PONG -->
       <div class="project-card" data-cat="hardware printing study">
         
@@ -577,43 +537,6 @@
         </div>
       </div>
 
-
-      <!-- ASML -->
-      <div class="project-card" data-cat="hardware internship">
-        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Vref.png" alt="Voltage reference lab setup" onerror="this.parentElement.style.display='none'"></div>
-        <div class="card-summary">
-          <div class="card-top">
-            <div class="card-icon icon-hardware">🔬</div>
-            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
-          </div>
-          <div class="card-title">Common Voltage Reference Module</div>
-          <div class="card-short-desc">Precision analog PCBA design of a stable voltage reference used across lithography machine subsystems. Graduation internship @ ASML.</div>
-          <div class="card-tags"><span class="card-tag">ASML</span><span class="card-tag">Precision Analog</span><span class="card-tag">PCBA</span><span class="card-tag">KiCad</span></div>
-        </div>
-        <div class="card-detail">
-          <div>
-            <div class="detail-section-label">About</div>
-            <div class="detail-desc">Solo project within the EDEV department at ASML. Researched and compared precision voltage reference components, analyzed system requirements, designed and simulated circuits, created schematics and PCB layouts, assembled and validated the test board. Final grade: 8.3. Circuit design and PCB layout not disclosable due to confidentiality.</div>
-          </div>
-          <div>
-            <div class="detail-section-label">Photos</div>
-            <div class="photo-grid">
-              <div class="photo-slot">📷</div>
-              <div class="photo-slot">📷</div>
-              <div class="photo-slot">📷</div>
-            </div>
-          </div>
-          <div>
-            <div class="detail-section-label">Materials &amp; Production</div>
-            <div class="card-materials">
-              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
-              <span class="mat-badge mat-designed">✏️ PCB designed — KiCad</span>
-            </div>
-          </div>
-          <div class="card-footer-detail"><span>Feb — Jul 2025 · ASML, Veldhoven</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span><span class="badge badge-internship">Grade 8.3</span></span></div>
-        </div>
-      </div>
-
       <!-- ALTEN MICROMOUSE -->
       <div class="project-card" data-cat="hardware embedded printing software internship">
         
@@ -651,6 +574,84 @@
           <div class="card-footer-detail"><span>Sep 2023 — Jan 2024 · ALTEN, Eindhoven</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-internship">Internship</span></span></div>
         </div>
       </div>
+
+      <!-- HAT RACK -->
+      <div class="project-card" data-cat="home printing">
+        <div class="card-cover-wrap"><img class="card-cover" src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-filled.png" alt="Hat rack full of hats" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-home">🎩</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
+          <div class="card-title">Hat Rack</div>
+          <div class="card-short-desc">Wall-mounted hat rack with 30+ hooks, self-designed in SolidWorks and printed at home.</div>
+          <div class="card-tags"><span class="card-tag">SolidWorks</span><span class="card-tag">PLA</span><span class="card-tag">Bambu A1</span><span class="card-tag">Home</span></div>
+        </div>
+        <div class="card-detail">
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">Wall-mounted hat rack with 30+ hooks, fully designed in SolidWorks using a personal maker account. Each hook individually modelled for a clean, consistent finish. Printed at home on the Bambu A1 in PLA.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot model-slot" data-model="img/hatrack-wallmount.stl" data-alt="Hat rack assembly — wall mount, two sticks and three hooks"></div>
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-filled.png" alt="Hat rack full of hats"></div>
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-empty.png" alt="Hat rack empty"></div>
+              <div class="photo-slot"><img src="https://raw.githubusercontent.com/Stinos3/stinos3.github.io/main/img/Hatrack-design.png" alt="Hat rack SolidWorks design"></div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-designed">✏️ Self designed — SolidWorks</span>
+              <span class="mat-badge mat-3d-self">🖨️ 3D printed — self · PLA</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
+        </div>
+      </div>
+
+      
+      
+
+      <!-- SMART CLOCK -->
+      <div class="project-card" data-cat="embedded printing software home">
+        <div class="card-cover-wrap"><div class="card-cover-placeholder">⏰</div></div>
+        <div class="card-summary"><span class="print-badge" title="3D printing used">🖨️</span>
+          <div class="card-top">
+            <div class="card-icon icon-firmware">🕐</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
+          <div class="card-title">Smart Alarm Clock — WT32-ETH01</div>
+          <div class="card-short-desc">ESP32-based smart clock with TFT display, touch, environmental sensor and NTP sync.</div>
+          <div class="card-tags"><span class="card-tag">ESP32</span><span class="card-tag">TFT</span><span class="card-tag">BME680</span><span class="card-tag">PlatformIO</span></div>
+        </div>
+        <div class="card-detail">
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">ESP32-based smart clock built on the WT32-ETH01 board. Features ST7796 TFT display, FT6336 capacitive touch, BME680 environmental sensor (temp/humidity/pressure) and DS3231 RTC. WiFi/NTP time sync, OpenWeatherMap integration, theme switching, and both analog and digital clock UI modes.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+              <div class="photo-slot">📷</div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>2024 · At home</span><span><span class="badge badge-solo">Solo</span><span class="badge badge-home">Home</span></span></div>
+        </div>
+      </div>
+
+      
+      
 
       <!-- KULICKE & SOFFA -->
       <div class="project-card" data-cat="hardware internship">
@@ -1463,6 +1464,9 @@
       const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xc9d1d9, roughness: 0.55, metalness: 0.05 }));
       scene.add(mesh);
       const r = geo.boundingSphere.radius;
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      const size = new THREE.Vector3(); geo.boundingBox.getSize(size);
+      const fitR = Math.max(size.x, size.y, size.z) / 2 * 1.1;   // half of the longest side, plus margin
       camera.position.set(r * 1.15, r * 0.65, r * 1.6);
       camera.near = r / 100; camera.far = r * 20; camera.updateProjectionMatrix();
 
@@ -1488,7 +1492,7 @@
         // Keep the whole model in view, also on narrow (portrait) screens
         const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
         const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
-        const dist = (r * 0.75) / Math.sin(Math.min(vHalf, hHalf));
+        const dist = fitR / Math.sin(Math.min(vHalf, hHalf));
         camera.position.setLength(dist);
       };
       ro = new ResizeObserver(resize); ro.observe(container); resize();
