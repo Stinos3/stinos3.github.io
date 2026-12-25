@@ -54,6 +54,8 @@
   .page-tab.active { color: var(--text); border-bottom-color: var(--accent); }
   .page-section { display: none; padding-top: 2rem; }
   .page-section.active { display: block; }
+  #tab-room { padding-top: 0; }
+  .room-frame { display: block; width: 100%; max-width: 1500px; height: clamp(520px, calc(100vh - 130px), 860px); margin: 0 auto; border: 0; scroll-margin-top: 57px; color-scheme: dark; }
 
   .filters-section { max-width: 1100px; margin: 0 auto; padding: 0 2rem 2rem; }
   .filter-row { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
@@ -321,12 +323,24 @@
     .modal-inner .card-detail { padding: 12px 18px 24px; }
     .lightbox { padding: 60px 8px; }
     .lb-prev { left: 6px; } .lb-next { right: 6px; }
+    header { padding: 0; }
+    .header-inner { height: auto; flex-wrap: wrap; padding: 10px 16px 6px; row-gap: 2px; }
+    .logo { margin-right: auto; }
+    .logo .cursor { display: none; }
+    .menu { margin: 0 -8px 0 0; }
+    .tabs-bar { padding: 0; }
+    .tabs-inner { overflow-x: auto; scrollbar-width: none; padding: 0 6px; }
+    .page-tab { flex: none; white-space: nowrap; padding: 12px 13px; margin-bottom: 0; }
+    .room-frame { height: calc(100vh - 61px); height: calc(100dvh - 61px); min-height: 690px; scroll-margin-top: 61px; }
+    nav { gap: 0; }
+    nav a { white-space: nowrap; flex: none; padding: 12px 7px; }
     .hero { grid-template-columns: 1fr; }
     .hero-stats { flex-direction: row; }
     .timeline-item { grid-template-columns: 1fr; }
     .tl-left { text-align: left; }
   }
 </style>
+<link rel="stylesheet" href="menu.css?v=4">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFMKX23BD0"></script>
 <script>
@@ -341,15 +355,18 @@
 <header>
   <div class="header-inner">
     <a href="#" class="logo"><span class="prompt">~/</span>stijn-geerts<span class="cursor"></span></a>
-    <nav>
-      <a href="game.html">🎮 game</a>
-      <a href="private.html">🔒 private</a>
-      <a href="https://www.linkedin.com/in/stijn-geerts-665039257/" target="_blank" class="li-logo">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        linkedin
-      </a>
-      <a href="https://github.com/Stinos3" target="_blank">github</a>
-    </nav>
+    <div class="menu">
+      <button type="button" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu-win"><svg viewBox="0 0 20 20" aria-hidden="true"><line x1="2" y1="4" x2="18" y2="4"/><line x1="2" y1="10" x2="18" y2="10"/><line x1="2" y1="16" x2="18" y2="16"/></svg></button>
+      <div class="menu-win" id="menu-win" hidden>
+        <a href="room.html"><i aria-hidden="true">📐</i><b>Project room</b><small>Walk through my projects in 3D</small></a>
+        <a href="game.html"><i aria-hidden="true">🎮</i><b>Game</b><small>Play a round of Snake</small></a>
+        <a href="career-ladder.html"><i aria-hidden="true">🪜</i><b>Career ladder</b><small>My steps from 2017 to now</small></a>
+        <a href="index.html#tools"><i aria-hidden="true">🧰</i><b>Tools &amp; Software</b><small>What I work with</small></a>
+        <a href="https://www.linkedin.com/in/stijn-geerts-665039257/" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="#4a9be8"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i><b>LinkedIn</b><small>Connect with me</small></a>
+        <a href="https://github.com/Stinos3" target="_blank" rel="noopener"><i aria-hidden="true"><svg viewBox="0 0 16 16" width="20" height="20" fill="#e6edf3"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></i><b>GitHub</b><small>My code</small></a>
+        <a href="private.html"><i aria-hidden="true">🔒</i><b>Private</b><small>For people with the password</small></a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -373,15 +390,21 @@
 
 <div class="tabs-bar">
   <div class="tabs-inner">
-    <button class="page-tab active" data-tab="projects">Projects</button>
+    <button class="page-tab active" data-tab="room">Project room</button>
+    <button class="page-tab" data-tab="projects">Projects</button>
     <button class="page-tab" data-tab="tools">Tools &amp; Software</button>
     <button class="page-tab" data-tab="career">Career</button>
     <button class="page-tab" data-tab="contact">Contact</button>
   </div>
 </div>
 
+<!-- PROJECT ROOM TAB -->
+<div class="page-section active" id="tab-room">
+  <iframe class="room-frame" src="room.html?embed" title="Project room: a drawn workroom with the projects"></iframe>
+</div>
+
 <!-- PROJECTS TAB -->
-<div class="page-section active" id="tab-projects">
+<div class="page-section" id="tab-projects">
   <div class="filters-section">
     <div class="filter-row">
       <div class="filter-group">
@@ -505,7 +528,7 @@
             <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
           </div>
           <div class="card-title">USB-C Lab Power Supply</div>
-          <div class="card-short-desc">Compact backpack-friendly lab PSU powered by USB-C PD. Adjustable 0–20V/1A output, 5V and 12V fixed rails, custom PCB and 3D printed enclosure. Team project @ Avans.</div>
+          <div class="card-short-desc">Compact backpack-friendly lab PSU powered by USB-C PD. Adjustable 1.5–20V/1A output, 5V and 12V fixed rails, custom PCB and 3D printed enclosure. Team project @ Avans.</div>
           <div class="card-tags"><span class="card-tag">USB-C PD</span><span class="card-tag">Buck/Boost</span><span class="card-tag">ATMEGA1284P</span><span class="card-tag">KiCad</span></div>
         </div>
         <div class="card-detail">
@@ -515,7 +538,7 @@
           </div>
           <div>
             <div class="detail-section-label">Key Specs</div>
-            <div class="detail-desc">USB-C PD input via ZY12PDN trigger module. ATMEGA1284P-AU control unit. Adjustable output 0–20V / 0–1A plus fixed 5V and 12V rails. Shunt resistor current sensing. Menu-driven UI with buttons, knobs and LCD. Fuse protection. Full qualification testing: ripple, regulation, efficiency. 3D printed enclosure designed in SolidWorks.</div>
+            <div class="detail-desc">USB-C PD input via ZY12PDN trigger module. ATMEGA1284P-AU control unit. Adjustable output 1.5–20V / 0–1A plus fixed 5V and 12V rails. Shunt resistor current sensing. Menu-driven UI with buttons, knobs and LCD. Fuse protection. Full qualification testing: ripple, regulation, efficiency. 3D printed enclosure designed in SolidWorks.</div>
           </div>
           <div>
             <div class="detail-section-label">Photos</div>
@@ -652,6 +675,40 @@
 
       
       
+
+      <!-- LED CUBE -->
+      <div class="project-card" data-cat="hardware embedded software study">
+        <div class="card-cover-wrap"><img class="card-cover" src="img/led-cube.jpg" alt="4x4x4 LED cube on its prototype board" onerror="this.parentElement.style.display='none'"></div>
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-icon icon-hardware">🧊</div>
+            <span class="card-expand-hint"><span class="arrow">▶</span> details</span>
+          </div>
+          <div class="card-title">4x4x4 LED Cube (2021)</div>
+          <div class="card-short-desc">Early work: a cube of 64 red LEDs, soldered by hand, that shows moving light patterns. First-year team project @ Avans.</div>
+          <div class="card-tags"><span class="card-tag">Arduino Uno</span><span class="card-tag">74HC595</span><span class="card-tag">Soldering</span><span class="card-tag">KiCad</span></div>
+        </div>
+        <div class="card-detail">
+          <div>
+            <div class="detail-section-label">About</div>
+            <div class="detail-desc">One of my early electronics projects, from my first year at Avans. An Arduino Uno sends the pattern to two 74HC595 shift registers, which drive the 16 columns. Four more pins switch the four layers to ground, so 64 LEDs need only seven pins. A potentiometer and a push button are the controls. I made the block diagram, the schematics, the wiring drawings and most of the breadboard tests, and we soldered the cube together.</div>
+          </div>
+          <div>
+            <div class="detail-section-label">Photos</div>
+            <div class="photo-grid">
+              <div class="photo-slot"><img src="img/led-cube.jpg" alt="4x4x4 LED cube with one side lit"></div>
+            </div>
+          </div>
+          <div>
+            <div class="detail-section-label">Materials &amp; Production</div>
+            <div class="card-materials">
+              <span class="mat-badge mat-purchased">🛒 Parts purchased</span>
+              <span class="mat-badge mat-designed">✏️ Soldered by hand on prototype board</span>
+            </div>
+          </div>
+          <div class="card-footer-detail"><span>Nov — Dec 2021 · Avans</span><span><span class="badge badge-team">Team</span><span class="badge badge-study">Study</span></span></div>
+        </div>
+      </div>
 
       <!-- KULICKE & SOFFA -->
       <div class="project-card" data-cat="hardware internship">
@@ -1174,8 +1231,26 @@
 <footer>
   <a href="https://www.linkedin.com/in/stijn-geerts-665039257/" target="_blank">LinkedIn</a> ·
   <a href="https://github.com/Stinos3" target="_blank">GitHub</a> ·
-  built with HTML/CSS · hosted on GitHub Pages
+  built with HTML/CSS · hosted on GitHub Pages · updated 2026
 </footer>
+
+<script>
+  /* bring the whole room into view when a project is opened in it */
+  (function () {
+    const frame = document.querySelector('.room-frame');
+    const watch = () => {
+      const body = frame.contentDocument && frame.contentDocument.body;
+      if (!body || body.dataset.watched || !/room\.html/.test(frame.contentWindow.location.pathname)) return;
+      body.dataset.watched = '1'; let was = false;
+      new MutationObserver(() => {
+        const open = body.classList.contains('open');
+        if (open && !was) frame.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        was = open;
+      }).observe(body, { attributes: true, attributeFilter: ['class'] });
+    };
+    frame.addEventListener('load', watch); watch();
+  })();
+</script>
 
 <!-- FULLSCREEN PROJECT VIEW -->
 <div class="project-modal" id="project-modal">
@@ -1203,6 +1278,19 @@
       document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
     });
   });
+
+  // Links such as index.html#career open that tab
+  function openTabFromHash() {
+    const tab = document.querySelector('.page-tab[data-tab="' + CSS.escape(location.hash.slice(1)) + '"]');
+    if (!tab) return;
+    tab.click();
+    const bar = document.querySelector('.tabs-bar'), head = document.querySelector('header');
+    scrollTo(0, bar.getBoundingClientRect().top + scrollY - head.offsetHeight);
+  }
+  addEventListener('hashchange', openTabFromHash);
+  addEventListener('load', openTabFromHash);
+  // the same menu link must also work twice in a row
+  document.querySelectorAll('.menu-win a[href*="#"]').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) openTabFromHash(); }));
 
   // Multi-layer filter
   let activeContext = 'all';
@@ -1514,5 +1602,6 @@
   };
   window.dispatchEvent(new Event('model-viewer-ready'));
 </script>
+<script src="menu.js"></script>
 </body>
 </html>

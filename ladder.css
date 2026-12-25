@@ -1,0 +1,46 @@
+/* career ladder: three platforms with a ladder between them, oldest step at the bottom */
+.intro{max-width:964px;width:100%;margin:0 auto;padding-top:28px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;flex-basis:100%;margin-top:8px}
+.climb,.plain{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;font:700 13px var(--mono);text-decoration:none}
+.climb{background:var(--hi);color:var(--on-hi)}.climb:hover{filter:brightness(1.08)}
+.plain{color:var(--text);border:1px solid var(--rule)}.plain:hover{background:var(--lift)}
+.ladder{position:relative;max-width:900px;width:100%;margin:0 auto;padding:12px 0 90px;--lw:210px}
+.ladder svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ladder svg.front{z-index:2}
+.stage{position:relative}
+.stage ol{list-style:none;padding:64px 0 10px}.stage:first-of-type ol{padding-top:0}
+.step-row,.deck{display:grid;grid-template-columns:var(--lw) minmax(0,1fr) 200px;align-items:center;column-gap:0}
+.right .step-row,.right .deck{grid-template-columns:200px minmax(0,1fr) var(--lw)}
+.step-row{padding:11px 0;--c:#8fa9c4}
+.step-row article,.sign{grid-column:2;grid-row:1}
+.step-row time{grid-column:3;grid-row:1;padding-left:22px;font:500 13px/1.4 var(--mono);color:var(--soft)}
+.right .step-row time{grid-column:1;padding:0 22px 0 0;text-align:right}
+/* the platform itself is drawn; this reserves its place and carries the sign */
+.deck{padding:26px 0 48px}
+.sign{position:relative;justify-self:center;padding:14px 26px 16px;text-align:center;background:#f2e6c9;color:#2b2110;border:1px solid #fff8e6;border-radius:4px;box-shadow:inset 0 0 0 4px #f2e6c9,inset 0 0 0 5px #b8955a}
+.sign::before,.sign::after{content:"";position:absolute;top:100%;width:7px;height:30px;background:#2a394c;border:1px solid rgba(150,185,225,.75);border-top:0}
+.sign::before{left:18%}.sign::after{right:18%}
+.sign h2{font:700 26px/1.15 var(--mono)}.sign p{font-size:14px;line-height:1.45}.sign p+p{font:600 13px/1.5 var(--mono);color:#6a5120}
+article{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;transition:border-color .2s}
+.on article{border-color:var(--c)}
+.on time{color:var(--text)}
+.kind{font:600 12px/1 var(--mono);color:var(--c)}
+article h3{font:700 16px/1.35 var(--mono);margin:7px 0 1px}
+article .at{color:var(--soft);font-size:14px}
+article .more{font-size:14px;margin-top:8px}
+article .grade{display:inline-block;margin-left:10px;font:600 12px/1 var(--mono);color:#7ee2a0}
+article a{color:var(--hi)}
+.work{--c:#e3a23c}.intern{--c:#f07fbb}.study{--c:#a3d94a}.win{--c:#ffd764}.proj{--c:#58a6ff}
+.next article{border-style:dashed;background:none}
+@media(max-width:759px){
+  .intro{padding:16px 16px 6px}.acts{margin:4px 0}
+  .ladder{--lw:92px;padding-bottom:70px}
+  .step-row,.deck{grid-template-columns:var(--lw) minmax(0,1fr);margin-right:16px}
+  .right .step-row,.right .deck{grid-template-columns:minmax(0,1fr) var(--lw);margin:0 0 0 16px}
+  .step-row{padding:9px 0}
+  .step-row time{grid-column:2;grid-row:1;padding:0 0 5px 2px;font-size:12px}
+  .step-row article{grid-row:2}
+  .right .step-row time{grid-column:1;padding:0 0 5px 2px;text-align:left}.right .step-row article,.right .sign{grid-column:1}
+  article{padding:13px 14px}
+  .sign{padding:12px 14px 13px}.sign h2{font-size:22px}.sign p{font-size:13px}.sign p+p{font-size:12px}
+}
